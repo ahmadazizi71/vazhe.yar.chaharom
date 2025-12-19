@@ -1,0 +1,2863 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="احمد عزیزی‌پور - دبستان شهید یزدان‌پناه">
+    <meta name="description" content="بازی آموزشی واژه‌یار - فارسی پایه چهارم ابتدایی">
+    <title>واژه‌یار - فارسی چهارم دبستان 📚</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        @keyframes bounce-in {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255,255,255,0.8); }
+            50% { text-shadow: 0 0 20px rgba(255,255,255,1), 0 0 30px rgba(255,200,0,0.8); }
+        }
+        
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(139, 92, 246, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.8); }
+        }
+        
+        @keyframes timer-warning {
+            0%, 100% { background-color: #fef2f2; border-color: #ef4444; }
+            50% { background-color: #fee2e2; border-color: #dc2626; }
+        }
+        
+        .bounce-in { animation: bounce-in 0.5s ease-out; }
+        .shake { animation: shake 0.5s ease-in-out; }
+        .float { animation: float 2s ease-in-out infinite; }
+        .glow { animation: glow 2s ease-in-out infinite; }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        
+        .rainbow-bg {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab, #f7dc6f);
+            background-size: 400% 400%;
+            animation: rainbow 15s ease infinite;
+        }
+        
+        .btn-option {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-option:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-option:active {
+            transform: scale(0.95);
+        }
+        
+        .correct-answer {
+            animation: bounce-in 0.3s ease-out;
+            background: linear-gradient(135deg, #10b981, #34d399) !important;
+            color: white !important;
+        }
+        
+        .wrong-answer {
+            animation: shake 0.5s ease-in-out;
+            background: linear-gradient(135deg, #ef4444, #f87171) !important;
+            color: white !important;
+        }
+        
+        .game-card {
+            background: linear-gradient(145deg, #ffffff, #f0f9ff);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .category-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        
+        .confetti-piece {
+            position: fixed;
+            animation: confetti 1s ease-out forwards;
+        }
+        
+        .count-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .count-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .count-btn.selected {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7) !important;
+            color: white !important;
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+        }
+        
+        .back-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            transform: translateX(5px);
+        }
+        
+        .student-badge {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .lesson-badge {
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+        
+        .chapter-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .chapter-btn.locked::after {
+            content: '🔒';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .lesson-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .lesson-btn:hover:not(:disabled) {
+            transform: scale(1.02);
+        }
+        
+        /* Memory Card Styles */
+        .memory-card {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .memory-card.flipped .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card-front, .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            padding: 0.5rem;
+            text-align: center;
+        }
+        
+        .memory-card-front {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .memory-card-back {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8ec);
+            transform: rotateY(180deg);
+            color: #1f2937;
+            border: 3px solid #e5e7eb;
+        }
+        
+        .memory-card.matched .memory-card-back {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            border-color: #10b981;
+        }
+        
+        .memory-card.matched {
+            pointer-events: none;
+        }
+        
+        .tf-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .tf-btn:hover {
+            transform: scale(1.08);
+        }
+        
+        .timer-warning {
+            animation: timer-warning 0.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen rainbow-bg">
+
+<script>
+// ╔══════════════════════════════════════════════════════════════════════════════════════╗
+// ║                                                                                      ║
+// ║   ✏️ راهنمای ویرایش کلمات برای معلم                                                 ║
+// ║   ════════════════════════════════════════                                           ║
+// ║                                                                                      ║
+// ║   📝 هر درس ۳ بخش دارد:                                                             ║
+// ║      1️⃣ meanings  = معنی کلمات                                                      ║
+// ║      2️⃣ antonyms  = متضاد کلمات (مخالف)                                             ║
+// ║      3️⃣ families  = هم‌خانواده کلمات                                                ║
+// ║                                                                                      ║
+// ║   🔷 برای اضافه کردن کلمه جدید:                                                      ║
+// ║      { word: "کلمه", meaning: "معنی" },     ← برای معنی                              ║
+// ║      { word: "کلمه", antonym: "متضاد" },    ← برای متضاد                             ║
+// ║      { word: "کلمه", family: "هم‌خانواده" }, ← برای هم‌خانواده                        ║
+// ║                                                                                      ║
+// ╚══════════════════════════════════════════════════════════════════════════════════════╝
+
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 📚 فصل اول: آفرینش
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+// ───────────────────────────────────────────────────────────────────────────────────────
+// 📖 درس اول: آفریدگار زیبایی
+// ───────────────────────────────────────────────────────────────────────────────────────
+
+const lesson1_meanings = [
+    { word: "انبوه", meaning: "زیاد" },
+    { word: "دل‌انگیز", meaning: "زیبا" },
+    { word: "جلا", meaning: "برّاق کردن" },
+    { word: "جهان‌افروز", meaning: "روشن کننده‌ی جهان" },
+    { word: "انتظار", meaning: "چشم به راه بودن" },
+    { word: "نشانید", meaning: "گذاشت، فرو نشانید" },
+    { word: "اثر", meaning: "علامت" },
+    { word: "نیلی", meaning: "رنگ آبی تیره" },
+    { word: "آویخت", meaning: "آویزان کرد" },
+    { word: "قشر", meaning: "لایه، پوسته" },
+    { word: "برکه", meaning: "جایی که آب جمع می‌شود" },
+    { word: "رمه", meaning: "گلّه‌ی گوسفند" },
+    { word: "پوشش", meaning: "لباس" },
+    { word: "تپید", meaning: "حرکت کرد، بی‌قرار شد" },
+    { word: "پهن کرد", meaning: "گسترد" },
+    { word: "دشواری", meaning: "سختی" },
+    { word: "تیره", meaning: "تاریک" },
+    { word: "پراکند", meaning: "پخش کرد" },
+    { word: "دریغ", meaning: "افسوس" },
+    { word: "از پس", meaning: "از پشت" },
+    { word: "غوک", meaning: "قورباغه" },
+    { word: "نظاره کنند", meaning: "نگاه کنند، تماشا کنند" },
+    { word: "چیره‌دست", meaning: "ماهر" },
+    { word: "خودنمایی", meaning: "نشان دادن خود" },
+    { word: "ضخیم", meaning: "کلفت" },
+    { word: "داوری", meaning: "قضاوت" },
+    { word: "معرفت", meaning: "شناخت" },
+    { word: "پهنه", meaning: "میدان، سطح" },
+    { word: "گریخت", meaning: "فرار کرد" },
+    { word: "ارغوانی", meaning: "قرمز مایل به بنفش" },
+    { word: "پذیرفت", meaning: "قبول کرد، به عهده گرفت" },
+    { word: "زینت داد", meaning: "آراست، تزیین کرد" },
+    { word: "تاب نیاوردند", meaning: "تحمل نکردند" },
+    { word: "شگفت‌انگیز", meaning: "تعجّب‌آور، عجیب و غریب" },
+    { word: "بگشود", meaning: "باز کرد" },
+    { word: "گلگون", meaning: "سرخ رنگ" },
+    { word: "دمی", meaning: "لحظه‌ای" },
+    { word: "هوشیار", meaning: "آگاه" },
+    { word: "بُوَد", meaning: "باشد" },
+    { word: "سراغ", meaning: "پی چیزی رفتن" },
+];
+
+const lesson1_antonyms = [
+    { word: "روشنایی", antonym: "تاریکی" },
+    { word: "تیره", antonym: "روشن" },
+    { word: "دشوار", antonym: "آسان" },
+    { word: "بهتر", antonym: "بدتر" },
+    { word: "داغ", antonym: "سرد" },
+    { word: "نیکی", antonym: "بدی" },
+    { word: "ناپدید", antonym: "پیدا" },
+    { word: "بی‌حوصله", antonym: "با حوصله" },
+    { word: "برّاق", antonym: "کَدِر، تیره" },
+    { word: "هست", antonym: "نیست" },
+    { word: "نهان", antonym: "آشکار" },
+    { word: "نخست", antonym: "آخر" },
+    { word: "گرم", antonym: "سرد" },
+    { word: "خواب", antonym: "بیداری" },
+    { word: "شروع", antonym: "پایان" },
+    { word: "سنگین", antonym: "سبک" },
+    { word: "زیبا", antonym: "زشت" },
+    { word: "نازک", antonym: "کُلُفت" },
+    { word: "آهسته", antonym: "سریع" },
+    { word: "چیره‌دست", antonym: "ناوارد، ناشی" },
+    { word: "متّصل", antonym: "مُنفَصل، جدا" },
+    { word: "دیدیم", antonym: "ندیدیم" },
+];
+
+const lesson1_families = [
+    { word: "صبح", family: "صبحگاه، صبحی" },
+    { word: "اطراف", family: "طرف، طرفی" },
+    { word: "طبیعت", family: "طبیعی، طبایع" },
+    { word: "معرفت", family: "معروف، تعریف" },
+    { word: "روشن", family: "روشنایی، روشنی" },
+    { word: "تصویر", family: "تصاویر، مُصوّر" },
+    { word: "نقّاش", family: "نقش، نقشه" },
+    { word: "مهاجر", family: "مهاجرت، هاجر" },
+    { word: "انتظار", family: "منتظر، نظر" },
+    { word: "پهن", family: "پهنا، پهناور" },
+    { word: "منظره", family: "ناظر، نظر" },
+    { word: "مزارع", family: "مزرعه، زراعت" },
+    { word: "تصمیم", family: "مُصمَّم، تصمیمی" },
+    { word: "سطح", family: "مسطّح، سُطوح" },
+    { word: "زینت", family: "تزیین، تزیینات" },
+    { word: "هوش", family: "هوشیار، هوشمند" },
+    { word: "اثر", family: "تاثیر، مؤثّر" },
+    { word: "هنرمند", family: "هنر، هنرنمایی" },
+    { word: "قشر", family: "اقشار، قشری" },
+    { word: "ضخیم", family: "ضخامت" },
+    { word: "جوی", family: "جوینده، جویا" },
+    { word: "نَخُست", family: "نخستین، نخُستی" },
+];
+
+
+// ───────────────────────────────────────────────────────────────────────────────────────
+// 📖 درس دوم: کوچ پرستوها
+// ───────────────────────────────────────────────────────────────────────────────────────
+
+const lesson2_meanings = [
+    { word: "جامه", meaning: "لباس" },
+    { word: "راه‌یابی", meaning: "پیدا کردن مسیر" },
+    { word: "آسودگی", meaning: "آرامش" },
+    { word: "بی‌پروا", meaning: "نترس، شجاع، بی‌باک" },
+    { word: "عهده", meaning: "مسئولیت، وظیفه" },
+    { word: "راه و رسم", meaning: "روش" },
+    { word: "کوچ", meaning: "مهاجرت" },
+    { word: "هیجان", meaning: "شور و شوق" },
+    { word: "پی‌درپی", meaning: "پیوسته، پشت سر هم" },
+    { word: "لازم", meaning: "واجب" },
+    { word: "ناچار", meaning: "مجبور، ناگریز" },
+    { word: "اصلاً", meaning: "ابداً، به هیچ وجه" },
+    { word: "دشواری", meaning: "سختی" },
+    { word: "اوقات", meaning: "وقت‌ها، زمان‌ها" },
+    { word: "می‌ربایند", meaning: "می‌دزدند" },
+    { word: "معتدل", meaning: "نه زیاد سرد و نه زیاد گرم" },
+    { word: "همتا", meaning: "مانند، شبیه" },
+    { word: "اوایل", meaning: "آغاز" },
+    { word: "جفت", meaning: "زوج، دوتا" },
+    { word: "لطیف", meaning: "نرم، ملایم" },
+    { word: "التماس‌کنان", meaning: "اصرارکنان" },
+    { word: "برمی‌خیزیم", meaning: "بلند می‌شویم" },
+    { word: "طفل", meaning: "کودک، بچّه" },
+    { word: "پیشین", meaning: "گذشته" },
+    { word: "فرصت", meaning: "وقت مناسب برای کاری" },
+    { word: "نهاده است", meaning: "قرار داده است" },
+    { word: "قوی‌پیکر", meaning: "نیرومند" },
+    { word: "سپری‌شدن", meaning: "گذشتن" },
+    { word: "جنب‌وجوش", meaning: "تلاش و فعالیت بسیار" },
+    { word: "نیرومند", meaning: "قوی، دارای زور و قدرت" },
+    { word: "منتظر", meaning: "چشم‌به‌راه" },
+    { word: "باعث", meaning: "علّت، سبب" },
+    { word: "دل‌نشین", meaning: "جذّاب، زیبا و قشنگ" },
+    { word: "بیابند", meaning: "پیدا کنند" },
+    { word: "اعتراض کرد", meaning: "ایراد گرفت" },
+    { word: "شگفتی", meaning: "تعجّب" },
+    { word: "شگفت‌زده", meaning: "متعجّب" },
+    { word: "پیمودن", meaning: "طی کردن، پشت سر گذاشتن" },
+    { word: "به‌خاطر", meaning: "برای" },
+    { word: "بازمی‌یابد", meaning: "دوباره پیدا می‌کند" },
+    { word: "برخاست", meaning: "بلند شد" },
+    { word: "نشان", meaning: "علامت، نشانه" },
+    { word: "کمیاب", meaning: "آن‌چه کم است" },
+    { word: "لطف", meaning: "مهربانی" },
+    { word: "جست", meaning: "جهید، پرید" },
+];
+
+const lesson2_antonyms = [
+    { word: "اوایل", antonym: "اواخر" },
+    { word: "طولانی", antonym: "کوتاه" },
+    { word: "جوان", antonym: "پیر" },
+    { word: "قوی", antonym: "ضعیف" },
+    { word: "دوست", antonym: "دشمن" },
+    { word: "دور", antonym: "نزدیک" },
+    { word: "آغاز", antonym: "پایان" },
+    { word: "دانا", antonym: "نادان" },
+    { word: "غمگین", antonym: "شاد، خوشحال" },
+    { word: "کمیاب", antonym: "زیاد" },
+    { word: "دشواری", antonym: "راحتی، آسانی" },
+    { word: "سؤال", antonym: "پاسخ، جواب" },
+    { word: "آهسته", antonym: "سریع، تند" },
+    { word: "معلوم", antonym: "مجهول" },
+    { word: "دراز", antonym: "کوتاه" },
+    { word: "بالا", antonym: "پایین" },
+    { word: "لطف", antonym: "نامهربانی" },
+];
+
+const lesson2_families = [
+    { word: "لطیف", family: "لطف، لطافت" },
+    { word: "معلوم", family: "علم، عالِم، معلّم" },
+    { word: "طولانی", family: "طول، طویل" },
+    { word: "تعجّب", family: "عجب، عجیب" },
+    { word: "اعتراض", family: "معترض" },
+    { word: "غرور", family: "مغرور" },
+    { word: "تعهّد", family: "عهد، عهده" },
+    { word: "جمع", family: "مجموع، جامع" },
+    { word: "سفر", family: "مسافر، مسافرت" },
+    { word: "اوقات", family: "وقت" },
+    { word: "معتدل", family: "عدل، اعتدال" },
+    { word: "مشغول", family: "شغل، شاغل" },
+    { word: "خراب", family: "تخریب، مُخرِّب" },
+    { word: "عشق", family: "عاشق، معشوق" },
+    { word: "مهم", family: "مهمّات، مهمّی" },
+    { word: "لرز", family: "لرزش" },
+    { word: "ضعیف", family: "ضعف، مستضعف" },
+    { word: "موقع", family: "موقعیّت، مواقع" },
+];
+
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 📚 فصل دوم: دانایی و هوشیاری
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+// ───────────────────────────────────────────────────────────────────────────────────────
+// 📖 درس سوم: راز نشانه‌ها
+// ───────────────────────────────────────────────────────────────────────────────────────
+
+const lesson3_meanings = [
+    { word: "معذرت‌خواهی", meaning: "عذرخواهی" },
+    { word: "خوش‌خوان", meaning: "خوش‌آواز" },
+    { word: "گر", meaning: "اگر" },
+    { word: "نبدی", meaning: "نیست" },
+    { word: "می‌لنگید", meaning: "لنگ‌لنگان راه می‌رفت" },
+    { word: "مرغان", meaning: "پرندگان" },
+    { word: "آسیاب", meaning: "دستگاهی برای آرد کردن گندم" },
+    { word: "اندیشیدم", meaning: "فکر کردم" },
+    { word: "زاغک", meaning: "زاغِ کوچک" },
+    { word: "حیات", meaning: "زندگی" },
+    { word: "قالب", meaning: "قطعه، تکه" },
+    { word: "ردپا", meaning: "جای پا" },
+    { word: "برگرفت", meaning: "برداشت" },
+    { word: "اثاث", meaning: "وسایل، ابزار" },
+    { word: "پرفریب", meaning: "بسیار حیله‌گر" },
+    { word: "قضا", meaning: "سرنوشت، تقدیر" },
+    { word: "حیلت‌ساز", meaning: "حیله‌گر، مکّار" },
+    { word: "خشمگین", meaning: "عصبانی" },
+    { word: "اساس", meaning: "پایه، بنیان" },
+    { word: "طعمه", meaning: "خوردنی، خوراکی" },
+    { word: "گود افتاده بود", meaning: "فرو رفته بود" },
+    { word: "بگشود", meaning: "باز کرد" },
+    { word: "خوار", meaning: "حقیر" },
+    { word: "روبهک", meaning: "روباهِ کوچک" },
+    { word: "خار", meaning: "تیغ" },
+    { word: "جست", meaning: "پرید، جهید" },
+    { word: "حدس زدم", meaning: "گمان کردم" },
+    { word: "بربود", meaning: "ربود، دزدید" },
+    { word: "کرد آواز", meaning: "شروع به آواز خواندن کرد" },
+    { word: "فهم", meaning: "شعور، درک" },
+    { word: "خوش‌آواز", meaning: "خوش‌صدا" },
+    { word: "حاکم", meaning: "فرمانروا" },
+];
+
+const lesson3_antonyms = [
+    { word: "کور", antonym: "بینا" },
+    { word: "راست", antonym: "چپ" },
+    { word: "خوشحال", antonym: "غمگین" },
+    { word: "درست", antonym: "نادرست" },
+    { word: "خوب", antonym: "بد" },
+    { word: "کم‌تر", antonym: "بیش‌تر" },
+    { word: "گود", antonym: "برآمدگی" },
+    { word: "خشمگین", antonym: "آرام" },
+];
+
+const lesson3_families = [
+    { word: "حاکم", family: "حکومت، حکمرانی" },
+    { word: "معذرت", family: "عذر، عذرخواهی" },
+    { word: "فریب", family: "فریبنده، فریبا" },
+    { word: "حیلت", family: "حیله، حیله‌گر" },
+    { word: "فهم", family: "فهمیده، فهماندن" },
+    { word: "گود", family: "گودال" },
+];
+
+
+// ───────────────────────────────────────────────────────────────────────────────────────
+// 📖 درس چهارم: ارزش علم
+// ───────────────────────────────────────────────────────────────────────────────────────
+
+const lesson4_meanings = [
+    { word: "حکیم", meaning: "دانشمند، فیلسوف" },
+    { word: "قصد", meaning: "اراده کردن، نیّت" },
+    { word: "اندوخت", meaning: "جمع کرد" },
+    { word: "قضا", meaning: "تقدیر، سرنوشت" },
+    { word: "تخته‌پاره", meaning: "تکه چوب" },
+    { word: "برافراشته", meaning: "بالا برده" },
+    { word: "افزوده می‌شد", meaning: "اضافه می‌شد" },
+    { word: "تعلیم", meaning: "آموزش دادن، یاد دادن" },
+    { word: "ماندنی", meaning: "هر چیزی که قابل ماندن باشد" },
+    { word: "دل به خدا سپرد", meaning: "به خدا توکّل کرد" },
+    { word: "آموختنی", meaning: "آن‌چه قابل یاد گرفتن باشد" },
+    { word: "نیک‌نامی", meaning: "معروف بودن به خوبی" },
+    { word: "سرمایه", meaning: "اندوخته" },
+    { word: "چیزی نگذشت", meaning: "مدت زیادی نگذشت" },
+    { word: "شادمان", meaning: "خوشحال" },
+    { word: "شهرت", meaning: "آوازه" },
+    { word: "امیر", meaning: "فرمانروا" },
+    { word: "آگاهی داشتن", meaning: "باخبر بودن" },
+    { word: "فرمان", meaning: "دستور" },
+    { word: "امواج", meaning: "موج‌ها" },
+    { word: "چاره", meaning: "راه‌حل، تدبیر" },
+    { word: "ناخدا", meaning: "دریانورد، کاپیتان، کشتیبان" },
+];
+
+const lesson4_antonyms = [
+    { word: "قدیم", antonym: "جدید" },
+    { word: "سوار", antonym: "پیاده" },
+    { word: "زندگی", antonym: "مرگ" },
+    { word: "نیک‌نامی", antonym: "بدنامی" },
+    { word: "افزوده می‌شد", antonym: "کم می‌شد" },
+    { word: "از هوش رفت", antonym: "به هوش آمد" },
+    { word: "شادمان", antonym: "غمگین" },
+];
+
+const lesson4_families = [
+    { word: "قصد", family: "مقصود" },
+    { word: "قدیم", family: "قدمت، قدیمی" },
+    { word: "فکر", family: "افکار، متفکّر" },
+    { word: "موج", family: "امواج" },
+    { word: "تعلیم", family: "علم، معلّم" },
+    { word: "حاضر", family: "حضور، محضر" },
+    { word: "حال", family: "احوال، حالت" },
+    { word: "حرکت", family: "تحرّک، متحرّک" },
+    { word: "حکیم", family: "حکمت" },
+];
+
+
+// ───────────────────────────────────────────────────────────────────────────────────────
+// 📖 درس پنجم: رهایی از قفس
+// ───────────────────────────────────────────────────────────────────────────────────────
+
+const lesson5_meanings = [
+    { word: "بازرگان", meaning: "تاجر" },
+    { word: "زین", meaning: "از این" },
+    { word: "حبس", meaning: "زندان، بازداشت" },
+    { word: "خام", meaning: "بیهوده" },
+    { word: "دلتنگ", meaning: "غمگین" },
+    { word: "شادکام", meaning: "خوشحال" },
+    { word: "شیرین‌زبان", meaning: "شیرین‌گفتار" },
+    { word: "کنیزک", meaning: "خدمتکار، زنی که برده شده" },
+    { word: "گران‌بها", meaning: "باارزش" },
+    { word: "نشان", meaning: "علامت، نشانه" },
+    { word: "غلام", meaning: "نوکر، خدمتکار" },
+    { word: "دریافت", meaning: "دانست، فهمید" },
+    { word: "ارمغان", meaning: "هدیه، سوغات" },
+    { word: "گریستن", meaning: "گریه کردن" },
+    { word: "کارمت", meaning: "که برای تو بیاورم" },
+    { word: "بند", meaning: "طناب" },
+    { word: "خطه", meaning: "سرزمین" },
+    { word: "ماجرا", meaning: "اتفاق" },
+    { word: "فلان", meaning: "اشاره به شخص نامعلوم" },
+    { word: "اسیر", meaning: "زندانی" },
+    { word: "مشتاق", meaning: "دارای شوق، آرزومند" },
+    { word: "کان", meaning: "که آن" },
+    { word: "قضا", meaning: "تقدیر، سرنوشت" },
+    { word: "پی‌درپی", meaning: "پشت سر هم، متوالی" },
+    { word: "دلداری دهد", meaning: "همدردی کند" },
+    { word: "سوغاتی", meaning: "هدیه، ارمغان" },
+    { word: "شکرسخن", meaning: "شیرین‌گفتار، شیرین‌سخن" },
+    { word: "بوی برد", meaning: "پی برد" },
+    { word: "گنبد کبود", meaning: "منظور آسمان آبی است" },
+    { word: "غصّه", meaning: "غم، ناراحتی" },
+    { word: "قافله", meaning: "کاروان" },
+    { word: "تپید", meaning: "جنبید، حرکت کرد، بی‌قرار شد" },
+    { word: "پیغام", meaning: "پیام" },
+    { word: "رأس", meaning: "واحد شمارش چهارپایان" },
+    { word: "بازگو کردن", meaning: "سخنی را دوباره گفتن" },
+    { word: "تجارت", meaning: "بازرگانی، داد و ستد، معامله" },
+    { word: "خواجه", meaning: "بزرگ، سرور، تاجر" },
+    { word: "کول", meaning: "شانه و پشت" },
+    { word: "همتا", meaning: "مثل، همانند" },
+    { word: "مرغان", meaning: "پرندگان" },
+    { word: "زهره‌اش بدرید", meaning: "ترسید" },
+    { word: "صحنه", meaning: "منظره‌ای واقعی یا خیالی" },
+    { word: "شگفت‌زده", meaning: "متعجّب" },
+];
+
+const lesson5_antonyms = [
+    { word: "ثروتمند", antonym: "فقیر" },
+    { word: "رهایی", antonym: "اسارت" },
+    { word: "اسیر", antonym: "آزاد" },
+    { word: "پرسش", antonym: "پاسخ" },
+    { word: "خام", antonym: "پخته" },
+    { word: "گران‌بها", antonym: "ارزان" },
+];
+
+const lesson5_families = [
+    { word: "لذیذ", family: "لذّت" },
+    { word: "حبس", family: "محبوس" },
+    { word: "شگفت‌زده", family: "شگفت‌انگیز" },
+    { word: "مشتاق", family: "شوق، اشتیاق" },
+    { word: "سکوت", family: "ساکت" },
+    { word: "وقت", family: "اوقات" },
+    { word: "حال", family: "احوال" },
+    { word: "تجارت", family: "تاجر، تجّار" },
+    { word: "تعجّب", family: "متعجّب" },
+    { word: "شاکی", family: "شکایت" },
+    { word: "حس", family: "احساس" },
+    { word: "عبور", family: "عابر" },
+    { word: "اسیر", family: "اسارت" },
+    { word: "علم", family: "معلّم، عالم" },
+    { word: "پیام", family: "پیغام، پیامبر" },
+    { word: "موضوع", family: "اوضاع، وضع" },
+    { word: "شرمنده", family: "شرمسار، شرمگین" },
+    { word: "امواج", family: "موج‌ها" },
+];
+
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 📚 فصل سوم: ایران من
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+// ───────────────────────────────────────────────────────────────────────────────────────
+// 📖 درس ششم: آرش کمان‌گیر
+// ───────────────────────────────────────────────────────────────────────────────────────
+
+const lesson6_meanings = [
+    { word: "نقص", meaning: "عیب، کمی و کاستی" },
+    { word: "بی‌تابی", meaning: "بی‌قراری" },
+    { word: "نبرد", meaning: "جنگ" },
+    { word: "اندوهگین", meaning: "غمگین، غصه‌دار" },
+    { word: "آشتی", meaning: "صلح و دوستی" },
+    { word: "بردباری", meaning: "صبر، شکیبایی" },
+    { word: "گهر", meaning: "گوهر، مروارید" },
+    { word: "ماهر", meaning: "زبردست" },
+    { word: "استوار", meaning: "پابرجا، پایدار" },
+    { word: "افراسیاب", meaning: "فرمانده سپاه توران" },
+    { word: "فرود آید", meaning: "پایین بیاید" },
+    { word: "کمان", meaning: "ابزار تیراندازی" },
+    { word: "چاره", meaning: "راه‌حل، تدبیر" },
+    { word: "سامان دادن", meaning: "منظّم کردن" },
+    { word: "سرپنجه", meaning: "توانا، نیرومند" },
+    { word: "پولادین", meaning: "ساخته‌شده از پولاد" },
+    { word: "پایداری", meaning: "ایستادگی، مقاومت" },
+    { word: "دیرین", meaning: "قدیمی" },
+    { word: "قامت", meaning: "قد و بالا، اندازه" },
+    { word: "چست", meaning: "چالاک و چابک" },
+    { word: "برّان", meaning: "برنده، تیز" },
+    { word: "رشید", meaning: "راست‌قامت، دلاور" },
+    { word: "پهن", meaning: "گسترده، پهناور" },
+    { word: "تناور", meaning: "تنومند" },
+    { word: "گوارا", meaning: "خوب و لذّت‌بخش" },
+    { word: "زمزمه", meaning: "آوازی زیرلب" },
+    { word: "جاودانی", meaning: "همیشگی" },
+    { word: "خرّم", meaning: "شاد، خوشحال" },
+    { word: "گریزان", meaning: "شتابان" },
+    { word: "چابک", meaning: "تند و سریع" },
+    { word: "تندر", meaning: "صدای رعد" },
+    { word: "وارونه", meaning: "برعکس" },
+    { word: "زیرگوشی حرف زدن", meaning: "پچ‌پچ کردن" },
+    { word: "منتظر", meaning: "چشم‌به‌راه" },
+    { word: "دشوار", meaning: "سخت" },
+    { word: "بازوان", meaning: "بازوها" },
+    { word: "خاور", meaning: "مشرق، محل طلوع خورشید" },
+    { word: "گام", meaning: "قدم" },
+    { word: "تیزبال", meaning: "سریع" },
+    { word: "سرانجام", meaning: "عاقبت" },
+    { word: "تحقیر", meaning: "کوچک شمردن" },
+    { word: "توران", meaning: "نژادی ایرانی" },
+    { word: "پیشنهاد", meaning: "نظر، رأی" },
+    { word: "اندوه", meaning: "غم، غصه، ناراحتی" },
+    { word: "نیم‌روز", meaning: "میان روز، وسط روز" },
+    { word: "بامداد", meaning: "صبح زود" },
+    { word: "تیغه", meaning: "لبه‌ی شمشیر" },
+    { word: "برق", meaning: "صاعقه" },
+    { word: "بس", meaning: "بسیار، خیلی، فراوان" },
+    { word: "گوهرفشانی", meaning: "پراکندن مروارید" },
+    { word: "اندر", meaning: "در" },
+    { word: "نیرو", meaning: "قدرت، توانایی" },
+    { word: "غرّان", meaning: "غرّش‌کنان، در حال غرّیدن" },
+    { word: "تیره", meaning: "تاریک، سیاه" },
+    { word: "نگریستن", meaning: "نگاه کردن، دیدن" },
+];
+
+const lesson6_antonyms = [
+    { word: "پیروزی", antonym: "شکست" },
+    { word: "ناامید", antonym: "امیدوار" },
+    { word: "سختی", antonym: "آسانی" },
+    { word: "آشتی", antonym: "قهر" },
+    { word: "خاور", antonym: "باختر" },
+    { word: "محکم", antonym: "سست" },
+    { word: "نهان", antonym: "آشکار" },
+    { word: "نازک", antonym: "ضخیم" },
+    { word: "دیوانه", antonym: "عاقل" },
+    { word: "شیرین", antonym: "تلخ" },
+    { word: "تیره", antonym: "روشن" },
+    { word: "توانا", antonym: "ناتوان" },
+    { word: "تنگ", antonym: "گشاد" },
+    { word: "بی‌جان", antonym: "جان‌دار" },
+    { word: "نیرومند", antonym: "ضعیف" },
+    { word: "بامداد", antonym: "شامگاه" },
+];
+
+const lesson6_families = [
+    { word: "تحقیر", family: "حقارت، حقیر" },
+    { word: "ماهر", family: "مهارت" },
+    { word: "مشکل", family: "اشکال" },
+    { word: "منتظر", family: "انتظار" },
+    { word: "توانا", family: "توان" },
+    { word: "نقص", family: "ناقص" },
+    { word: "رشید", family: "رشادت" },
+    { word: "عیب", family: "عیوب" },
+];
+
+
+// ───────────────────────────────────────────────────────────────────────────────────────
+// 📖 درس هفتم: مهمان شهر ما
+// ───────────────────────────────────────────────────────────────────────────────────────
+
+const lesson7_meanings = [
+    { word: "حضور", meaning: "حاضر بودن، وجود" },
+    { word: "استقبال", meaning: "پیشواز" },
+    { word: "تپش", meaning: "تپیدن، جنبش" },
+    { word: "بی‌صبرانه", meaning: "بی‌طاقت، ناآرام" },
+    { word: "هین", meaning: "بدان" },
+    { word: "رخسار", meaning: "چهره" },
+    { word: "نشاط", meaning: "شادی، شوق" },
+    { word: "خروشان", meaning: "پرسر و صدا" },
+    { word: "هیجان", meaning: "شور و شوق" },
+    { word: "همهمه", meaning: "سر و صدا" },
+    { word: "پرتوان", meaning: "با قدرت، با نیرو" },
+    { word: "انبوه", meaning: "بسیار زیاد" },
+    { word: "بالاخره", meaning: "سرانجام" },
+    { word: "غوغا", meaning: "سر و صدا" },
+    { word: "مشتاق", meaning: "آرزومند" },
+    { word: "مشام", meaning: "بینی" },
+    { word: "فعالیت", meaning: "کوشش، تلاش" },
+    { word: "دلهره", meaning: "نگرانی" },
+    { word: "لحظه‌شماری", meaning: "انتظار کشیدن" },
+    { word: "اندوه", meaning: "غم و ناراحتی" },
+    { word: "خیره شدن", meaning: "نگاه کردن بدون برداشتن چشم" },
+    { word: "لطیف", meaning: "نرم" },
+    { word: "تحسین‌آمیز", meaning: "همراه با تعریف و تمجید" },
+    { word: "پوشش", meaning: "لباس" },
+    { word: "جنبش", meaning: "حرکت، تکان" },
+    { word: "نسیم", meaning: "باد ملایم" },
+];
+
+const lesson7_antonyms = [
+    { word: "طلوع", antonym: "غروب" },
+    { word: "آغاز", antonym: "پایان" },
+    { word: "همهمه", antonym: "سکوت" },
+    { word: "شادی", antonym: "غم" },
+    { word: "تشنه", antonym: "سیراب" },
+    { word: "جدا", antonym: "متّصل" },
+    { word: "خواب", antonym: "بیداری" },
+];
+
+const lesson7_families = [
+    { word: "مشتاق", family: "شوق، اشتیاق" },
+    { word: "متوجّه", family: "توجّه" },
+    { word: "صبر", family: "صبور، صابر" },
+    { word: "مرخّص", family: "ترخیص، مرخصی" },
+    { word: "انتظار", family: "منتظر" },
+    { word: "حرکت", family: "تحرّک، متحرّک" },
+    { word: "اشعار", family: "شعر، شاعر" },
+    { word: "درس", family: "دروس، مدرسه" },
+    { word: "ضخامت", family: "ضخیم" },
+    { word: "لطیف", family: "لطافت" },
+    { word: "جمعیّت", family: "جمع، مجموع" },
+    { word: "نظر", family: "منظور، ناظر" },
+    { word: "فعالیت", family: "فعّال، فعل" },
+    { word: "حضور", family: "حاضر" },
+    { word: "حس", family: "احساس" },
+    { word: "لحظه", family: "لحظات، ملاحظه" },
+    { word: "منظّم", family: "نظم، تنظیم" },
+];
+
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 📚 فصل چهارم: فرهنگ بومی
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+// ───────────────────────────────────────────────────────────────────────────────────────
+// 📖 درس هشتم: درس آزاد (۱)
+// ───────────────────────────────────────────────────────────────────────────────────────
+
+const lesson8_meanings = [];
+const lesson8_antonyms = [];
+const lesson8_families = [];
+
+// ───────────────────────────────────────────────────────────────────────────────────────
+// 📖 درس نهم: درس آزاد (۲)
+// ───────────────────────────────────────────────────────────────────────────────────────
+
+const lesson9_meanings = [];
+const lesson9_antonyms = [];
+const lesson9_families = [];
+
+
+// ════════════════════════════════════════════════════════════════════════════════════════
+// ⛔ از اینجا به بعد نیازی به تغییر نیست - کدهای اصلی بازی
+// ════════════════════════════════════════════════════════════════════════════════════════
+
+// ساختار فصل‌ها و درس‌ها
+const chapters = [
+    {
+        id: 1,
+        title: "فصل اول: آفرینش",
+        icon: "🌸",
+        color: "from-pink-500 to-rose-500",
+        available: true,
+        lessons: [
+            { id: 1, title: "درس اول: آفریدگار زیبایی", icon: "✨", meanings: lesson1_meanings, antonyms: lesson1_antonyms, families: lesson1_families },
+            { id: 2, title: "درس دوم: کوچ پرستوها", icon: "🐦", meanings: lesson2_meanings, antonyms: lesson2_antonyms, families: lesson2_families }
+        ]
+    },
+    {
+        id: 2,
+        title: "فصل دوم: دانایی و هوشیاری",
+        icon: "🧠",
+        color: "from-blue-500 to-indigo-500",
+        available: true,
+        lessons: [
+            { id: 3, title: "درس سوم: راز نشانه‌ها", icon: "🔍", meanings: lesson3_meanings, antonyms: lesson3_antonyms, families: lesson3_families },
+            { id: 4, title: "درس چهارم: ارزش علم", icon: "📚", meanings: lesson4_meanings, antonyms: lesson4_antonyms, families: lesson4_families },
+            { id: 5, title: "درس پنجم: رهایی از قفس", icon: "🕊️", meanings: lesson5_meanings, antonyms: lesson5_antonyms, families: lesson5_families }
+        ]
+    },
+    {
+        id: 3,
+        title: "فصل سوم: ایران من",
+        icon: "🇮🇷",
+        color: "from-green-500 to-emerald-500",
+        available: true,
+        lessons: [
+            { id: 6, title: "درس ششم: آرش کمان‌گیر", icon: "🏹", meanings: lesson6_meanings, antonyms: lesson6_antonyms, families: lesson6_families },
+            { id: 7, title: "درس هفتم: مهمان شهر ما", icon: "🏛️", meanings: lesson7_meanings, antonyms: lesson7_antonyms, families: lesson7_families }
+        ]
+    },
+    {
+        id: 4,
+        title: "فصل چهارم: فرهنگ بومی",
+        icon: "🎭",
+        color: "from-orange-500 to-amber-500",
+        available: true,
+        lessons: [
+            { id: 8, title: "درس هشتم: درس آزاد", icon: "📝", meanings: lesson8_meanings, antonyms: lesson8_antonyms, families: lesson8_families, isFree: true },
+            { id: 9, title: "درس نهم: درس آزاد", icon: "📝", meanings: lesson9_meanings, antonyms: lesson9_antonyms, families: lesson9_families, isFree: true }
+        ]
+    },
+    {
+        id: 5,
+        title: "فصل پنجم",
+        icon: "📖",
+        color: "from-purple-500 to-violet-500",
+        available: false,
+        lessons: []
+    },
+    {
+        id: 6,
+        title: "فصل ششم",
+        icon: "📖",
+        color: "from-teal-500 to-cyan-500",
+        available: false,
+        lessons: []
+    },
+    {
+        id: 7,
+        title: "فصل هفتم",
+        icon: "📖",
+        color: "from-red-500 to-pink-500",
+        available: false,
+        lessons: []
+    }
+];
+
+// متغیرهای بازی
+let studentName = '';
+let studentClass = '';
+let selectedChapter = null;
+let selectedLesson = null;
+let currentMode = '';
+let currentQuestion = 0;
+let selectedQuestionCount = 10;
+let totalQuestions = 10;
+let score = 0;
+let stars = 0;
+let correctAnswers = 0;
+let currentWordList = [];
+let answered = false;
+
+// متغیرهای بازی کارت
+let memoryType = 'meaning';
+let memoryCardCount = 10;
+let memoryCards = [];
+let flippedCards = [];
+let matchedPairs = 0;
+let totalPairs = 0;
+let memoryMoves = 0;
+let memoryTimer = null;
+let memorySeconds = 0;
+let canFlip = true;
+
+// متغیرهای بازی درست یا نادرست
+let tfType = 'meaning';
+let tfCount = 10;
+let tfMode = 'practice';
+let tfTimePerQuestion = 10;
+let tfCurrentQuestion = 0;
+let tfCorrect = 0;
+let tfWrong = 0;
+let tfTimer = null;
+let tfSeconds = 0;
+let tfQuestionTimer = null;
+let tfRemainingTime = 10;
+let tfAnswered = false;
+let tfQuestions = [];
+let tfCurrentCorrectAnswer = true;
+
+// پیام‌های تشویقی
+const encouragements = [
+    "آفرین! عالی بود! 🎉",
+    "خیلی باهوشی! 🌟",
+    "درسته! ادامه بده! 💪",
+    "فوق‌العاده‌ای! 🏆",
+    "عجب حافظه‌ای داری! 🧠",
+    "محشر بود! ✨",
+    "کارت درسته! 👏",
+    "ستاره‌ای! ⭐"
+];
+
+const wrongMessages = [
+    "اشکال نداره، دوباره تلاش کن! 💪",
+    "دفعه بعد درست می‌زنی! 🌈",
+    "یادگیری زمان می‌بره! 📚",
+    "نگران نباش، ادامه بده! 🌟"
+];
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 🔊 سیستم صداگذاری حرفه‌ای
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+class SoundSystem {
+    constructor() {
+        this.audioContext = null;
+        this.enabled = true;
+        this.volume = 0.5;
+        this.init();
+    }
+    
+    init() {
+        try {
+            this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        } catch (e) {
+            console.log('صدا پشتیبانی نمی‌شود');
+            this.enabled = false;
+        }
+    }
+    
+    resume() {
+        if (this.audioContext && this.audioContext.state === 'suspended') {
+            this.audioContext.resume();
+        }
+    }
+    
+    // صدای جواب درست - ملودی شاد
+    playCorrect() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        // نت‌های شاد
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        
+        notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            
+            gain.gain.setValueAtTime(0, now + i * 0.1);
+            gain.gain.linearRampToValueAtTime(this.volume * 0.4, now + i * 0.1 + 0.05);
+            gain.gain.linearRampToValueAtTime(0, now + i * 0.1 + 0.2);
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            osc.start(now + i * 0.1);
+            osc.stop(now + i * 0.1 + 0.3);
+        });
+    }
+    
+    // صدای جواب غلط - ملودی ملایم و دوستانه
+    playWrong() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        // صدای ملایم و تشویق‌کننده به جای صدای ناخوشایند
+        const notes = [392, 349.23, 329.63]; // G4, F4, E4 - پایین رفتن ملایم
+        
+        notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            
+            gain.gain.setValueAtTime(0, now + i * 0.12);
+            gain.gain.linearRampToValueAtTime(this.volume * 0.25, now + i * 0.12 + 0.03);
+            gain.gain.linearRampToValueAtTime(0, now + i * 0.12 + 0.15);
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            osc.start(now + i * 0.12);
+            osc.stop(now + i * 0.12 + 0.2);
+        });
+    }
+    
+    // صدای انتخاب فصل
+    playChapterSelect() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const notes = [440, 523.25, 659.25]; // A4, C5, E5
+        
+        notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            
+            gain.gain.setValueAtTime(0, now + i * 0.08);
+            gain.gain.linearRampToValueAtTime(this.volume * 0.3, now + i * 0.08 + 0.02);
+            gain.gain.linearRampToValueAtTime(0, now + i * 0.08 + 0.15);
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.2);
+        });
+    }
+    
+    // صدای انتخاب درس
+    playLessonSelect() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        [523.25, 659.25].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+            
+            gain.gain.setValueAtTime(0, now + i * 0.1);
+            gain.gain.linearRampToValueAtTime(this.volume * 0.25, now + i * 0.1 + 0.02);
+            gain.gain.linearRampToValueAtTime(0, now + i * 0.1 + 0.15);
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            osc.start(now + i * 0.1);
+            osc.stop(now + i * 0.1 + 0.2);
+        });
+    }
+    
+    // صدای انتخاب منو/دکمه
+    playMenuSelect() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.linearRampToValueAtTime(800, now + 0.08);
+        
+        gain.gain.setValueAtTime(this.volume * 0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 0.1);
+    }
+    
+    // صدای بازگشت
+    playBack() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.linearRampToValueAtTime(400, now + 0.1);
+        
+        gain.gain.setValueAtTime(this.volume * 0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 0.12);
+    }
+    
+    // صدای ورود/تایید
+    playConfirm() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        [523.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            
+            gain.gain.setValueAtTime(0, now + i * 0.1);
+            gain.gain.linearRampToValueAtTime(this.volume * 0.3, now + i * 0.1 + 0.02);
+            gain.gain.linearRampToValueAtTime(0, now + i * 0.1 + 0.2);
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            osc.start(now + i * 0.1);
+            osc.stop(now + i * 0.1 + 0.25);
+        });
+    }
+    
+    // صدای پاپ (برای انتخاب گزینه‌ها)
+    playPop() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(400, now);
+        osc.frequency.exponentialRampToValueAtTime(600, now + 0.05);
+        
+        gain.gain.setValueAtTime(this.volume * 0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 0.1);
+    }
+    
+    // صدای سؤال جدید
+    playNewQuestion() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(500, now);
+        osc.frequency.linearRampToValueAtTime(700, now + 0.1);
+        
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(this.volume * 0.2, now + 0.03);
+        gain.gain.linearRampToValueAtTime(0, now + 0.15);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 0.15);
+    }
+    
+    // صدای کلیک دکمه
+    playClick() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.value = 800;
+        
+        gain.gain.setValueAtTime(this.volume * 0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 0.1);
+    }
+    
+    // صدای شروع بازی
+    playStart() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const notes = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
+        
+        notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+            
+            gain.gain.setValueAtTime(0, now + i * 0.15);
+            gain.gain.linearRampToValueAtTime(this.volume * 0.3, now + i * 0.15 + 0.05);
+            gain.gain.linearRampToValueAtTime(0, now + i * 0.15 + 0.3);
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            osc.start(now + i * 0.15);
+            osc.stop(now + i * 0.15 + 0.4);
+        });
+    }
+    
+    // صدای پیروزی - فانفار
+    playVictory() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        // فانفار پیروزی
+        const melody = [
+            { freq: 523.25, time: 0, dur: 0.15 },
+            { freq: 523.25, time: 0.15, dur: 0.15 },
+            { freq: 523.25, time: 0.3, dur: 0.15 },
+            { freq: 659.25, time: 0.45, dur: 0.3 },
+            { freq: 523.25, time: 0.8, dur: 0.15 },
+            { freq: 659.25, time: 0.95, dur: 0.15 },
+            { freq: 783.99, time: 1.1, dur: 0.5 }
+        ];
+        
+        melody.forEach(note => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.type = 'square';
+            osc.frequency.value = note.freq;
+            
+            gain.gain.setValueAtTime(0, now + note.time);
+            gain.gain.linearRampToValueAtTime(this.volume * 0.25, now + note.time + 0.02);
+            gain.gain.linearRampToValueAtTime(0, now + note.time + note.dur);
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            osc.start(now + note.time);
+            osc.stop(now + note.time + note.dur + 0.1);
+        });
+    }
+    
+    // صدای چرخش کارت
+    playFlip() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.linearRampToValueAtTime(600, now + 0.1);
+        
+        gain.gain.setValueAtTime(this.volume * 0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 0.1);
+    }
+    
+    // صدای جفت شدن کارت
+    playMatch() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        [440, 554.37, 659.25].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            
+            gain.gain.setValueAtTime(0, now + i * 0.08);
+            gain.gain.linearRampToValueAtTime(this.volume * 0.3, now + i * 0.08 + 0.03);
+            gain.gain.linearRampToValueAtTime(0, now + i * 0.08 + 0.2);
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.25);
+        });
+    }
+    
+    // صدای ستاره
+    playStar() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(800, now);
+        osc.frequency.linearRampToValueAtTime(1200, now + 0.1);
+        osc.frequency.linearRampToValueAtTime(1000, now + 0.2);
+        
+        gain.gain.setValueAtTime(this.volume * 0.3, now);
+        gain.gain.linearRampToValueAtTime(0, now + 0.3);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 0.3);
+    }
+    
+    // صدای تیک تایمر
+    playTick() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.value = 1000;
+        
+        gain.gain.setValueAtTime(this.volume * 0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 0.05);
+    }
+    
+    // صدای هشدار زمان
+    playWarning() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        [600, 400].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.type = 'square';
+            osc.frequency.value = freq;
+            
+            gain.gain.setValueAtTime(this.volume * 0.2, now + i * 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.15 + 0.1);
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            osc.start(now + i * 0.15);
+            osc.stop(now + i * 0.15 + 0.15);
+        });
+    }
+    
+    // صدای تمام شدن زمان
+    playTimeout() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(400, now);
+        osc.frequency.linearRampToValueAtTime(200, now + 0.5);
+        
+        gain.gain.setValueAtTime(this.volume * 0.3, now);
+        gain.gain.linearRampToValueAtTime(0, now + 0.5);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 0.5);
+    }
+    
+    // صدای انتخاب/هاور
+    playHover() {
+        if (!this.enabled) return;
+        this.resume();
+        
+        const ctx = this.audioContext;
+        const now = ctx.currentTime;
+        
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.value = 500;
+        
+        gain.gain.setValueAtTime(this.volume * 0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 0.05);
+    }
+}
+
+// ایجاد نمونه سیستم صدا
+const sound = new SoundSystem();
+</script>
+
+<div id="app" class="container mx-auto px-4 py-4 max-w-4xl">
+    
+    <!-- هدر -->
+    <header class="text-center mb-4">
+        <div class="bg-white/95 backdrop-blur rounded-3xl p-4 shadow-2xl mb-3">
+            <h1 class="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 glow mb-2">
+                🎯 واژه‌یار 📚
+            </h1>
+            <p class="text-gray-600 text-sm md:text-base">فارسی پایه چهارم دبستان</p>
+        </div>
+        
+        <!-- نمایش نام دانش‌آموز و درس -->
+        <div id="student-display" class="hidden space-y-2">
+            <div class="student-badge inline-block text-white px-5 py-2 rounded-full shadow-lg font-bold">
+                <span>👨‍🎓</span>
+                <span id="display-student-name"></span>
+                <span>-</span>
+                <span id="display-student-class"></span>
+            </div>
+            <div id="lesson-display" class="hidden">
+                <div class="lesson-badge inline-block text-white px-4 py-1 rounded-full shadow font-bold text-sm">
+                    <span id="display-lesson-name"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- صفحه ورود نام -->
+    <div id="student-info-screen" class="game-card rounded-3xl p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">👋 به واژه‌یار خوش آمدی!</h2>
+        
+        <div class="space-y-4 mb-6">
+            <div>
+                <label class="block text-lg font-bold text-gray-700 mb-2">📝 نام و نام خانوادگی:</label>
+                <input type="text" id="student-name" placeholder="مثال: علی محمدی" 
+                    class="w-full px-4 py-3 text-lg rounded-xl border-2 border-purple-300 focus:border-purple-500 focus:outline-none">
+            </div>
+            
+            <div>
+                <label class="block text-lg font-bold text-gray-700 mb-2">🏫 کلاس:</label>
+                <input type="text" id="student-class" placeholder="مثال: چهارم الف" 
+                    class="w-full px-4 py-3 text-lg rounded-xl border-2 border-purple-300 focus:border-purple-500 focus:outline-none">
+            </div>
+        </div>
+        
+        <button onclick="saveStudentInfo()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg hover:scale-105 transition-all">
+            ✅ ادامه
+        </button>
+    </div>
+    
+    <!-- صفحه انتخاب فصل -->
+    <div id="chapter-screen" class="game-card rounded-3xl p-6 md:p-8 hidden">
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">📚 فصل مورد نظر را انتخاب کن</h2>
+        
+        <div class="grid gap-3" id="chapters-container">
+            <!-- فصل‌ها با جاوااسکریپت ساخته می‌شوند -->
+        </div>
+        
+        <button onclick="changeStudent()" class="w-full mt-4 bg-gray-100 text-gray-600 font-bold py-3 rounded-xl hover:bg-gray-200 transition-all">
+            ✏️ تغییر نام دانش‌آموز
+        </button>
+    </div>
+    
+    <!-- صفحه انتخاب درس -->
+    <div id="lesson-screen" class="game-card rounded-3xl p-6 md:p-8 hidden">
+        <button onclick="goToChapters()" class="back-btn flex items-center gap-2 text-gray-500 hover:text-purple-600 font-bold mb-4">
+            <span class="text-xl">→</span>
+            <span>بازگشت به فصل‌ها</span>
+        </button>
+        
+        <h2 class="text-xl font-bold text-center text-gray-800 mb-2" id="chapter-title"></h2>
+        <p class="text-center text-gray-600 mb-6">درس مورد نظر را انتخاب کن</p>
+        
+        <div class="grid gap-3" id="lessons-container">
+            <!-- درس‌ها با جاوااسکریپت ساخته می‌شوند -->
+        </div>
+    </div>
+    
+    <!-- صفحه منوی بازی -->
+    <div id="main-menu" class="game-card rounded-3xl p-6 md:p-8 hidden">
+        <button onclick="goToLessons()" class="back-btn flex items-center gap-2 text-gray-500 hover:text-purple-600 font-bold mb-4">
+            <span class="text-xl">→</span>
+            <span>بازگشت به درس‌ها</span>
+        </button>
+        
+        <h2 class="text-xl font-bold text-center text-gray-800 mb-4">🎯 نوع بازی را انتخاب کن</h2>
+        
+        <!-- انتخاب تعداد سوالات -->
+        <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-4 mb-4">
+            <p class="text-center font-bold text-gray-700 mb-3">📊 تعداد سؤالات:</p>
+            <div class="grid grid-cols-7 gap-1" id="question-counts">
+                <button onclick="selectCount(10)" class="count-btn bg-white text-gray-700 font-bold py-2 px-1 rounded-xl border-2 border-purple-200 text-xs selected" data-count="10">۱۰</button>
+                <button onclick="selectCount(15)" class="count-btn bg-white text-gray-700 font-bold py-2 px-1 rounded-xl border-2 border-purple-200 text-xs" data-count="15">۱۵</button>
+                <button onclick="selectCount(20)" class="count-btn bg-white text-gray-700 font-bold py-2 px-1 rounded-xl border-2 border-purple-200 text-xs" data-count="20">۲۰</button>
+                <button onclick="selectCount(30)" class="count-btn bg-white text-gray-700 font-bold py-2 px-1 rounded-xl border-2 border-purple-200 text-xs" data-count="30">۳۰</button>
+                <button onclick="selectCount(40)" class="count-btn bg-white text-gray-700 font-bold py-2 px-1 rounded-xl border-2 border-purple-200 text-xs" data-count="40">۴۰</button>
+                <button onclick="selectCount(50)" class="count-btn bg-white text-gray-700 font-bold py-2 px-1 rounded-xl border-2 border-purple-200 text-xs" data-count="50">۵۰</button>
+                <button onclick="selectCount(60)" class="count-btn bg-white text-gray-700 font-bold py-2 px-1 rounded-xl border-2 border-purple-200 text-xs" data-count="60">۶۰</button>
+            </div>
+        </div>
+        
+        <div class="grid gap-3">
+            <button onclick="startGame('meaning')" class="category-btn bg-gradient-to-r from-blue-500 to-blue-600 text-white text-lg font-bold py-4 px-6 rounded-2xl shadow-lg">
+                📖 تمرین معنی کلمه
+                <span class="block text-sm opacity-80 mt-1" id="meaning-count"></span>
+            </button>
+            
+            <button onclick="startGame('antonym')" class="category-btn bg-gradient-to-r from-orange-500 to-orange-600 text-white text-lg font-bold py-4 px-6 rounded-2xl shadow-lg">
+                ↔️ تمرین متضاد (مخالف)
+                <span class="block text-sm opacity-80 mt-1" id="antonym-count"></span>
+            </button>
+            
+            <button onclick="startGame('family')" class="category-btn bg-gradient-to-r from-green-500 to-green-600 text-white text-lg font-bold py-4 px-6 rounded-2xl shadow-lg">
+                👨‍👩‍👧‍👦 تمرین هم‌خانواده
+                <span class="block text-sm opacity-80 mt-1" id="family-count"></span>
+            </button>
+            
+            <button onclick="showTrueFalseMenu()" class="category-btn bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-lg font-bold py-4 px-6 rounded-2xl shadow-lg">
+                ✅❌ بازی درست یا نادرست
+            </button>
+            
+            <button onclick="showMemoryMenu()" class="category-btn bg-gradient-to-r from-purple-500 to-pink-500 text-white text-lg font-bold py-4 px-6 rounded-2xl shadow-lg pulse-glow">
+                🎴 بازی کارت‌های حافظه
+            </button>
+        </div>
+    </div>
+    
+    <!-- تابلو امتیاز -->
+    <div id="score-board" class="bg-white/90 backdrop-blur rounded-2xl p-4 mb-4 shadow-xl hidden">
+        <div class="flex justify-between items-center flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">⭐</span>
+                <span class="font-bold text-xl text-purple-600" id="stars-count">0</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-lg">امتیاز:</span>
+                <span class="font-bold text-xl text-green-600" id="score">0</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-lg">سؤال:</span>
+                <span class="font-bold text-xl text-blue-600"><span id="current-q">0</span>/<span id="total-q">10</span></span>
+            </div>
+        </div>
+        <div class="mt-3 bg-gray-200 rounded-full h-4 overflow-hidden">
+            <div id="progress-bar" class="progress-bar bg-gradient-to-r from-green-400 to-blue-500 h-full rounded-full" style="width: 0%"></div>
+        </div>
+    </div>
+    
+    <!-- صفحه بازی چهارگزینه‌ای -->
+    <div id="game-screen" class="game-card rounded-3xl p-6 md:p-8 hidden">
+        <button onclick="exitGame()" class="back-btn flex items-center gap-2 text-gray-500 hover:text-red-500 font-bold mb-4">
+            <span class="text-xl">→</span>
+            <span>بازگشت به منو</span>
+        </button>
+        
+        <div id="question-type" class="text-center mb-4">
+            <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full font-bold text-lg"></span>
+        </div>
+        
+        <div class="text-center mb-6">
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-3xl md:text-4xl font-black py-6 px-8 rounded-2xl shadow-lg inline-block bounce-in" id="main-word">
+                کلمه
+            </div>
+        </div>
+        
+        <p class="text-xl text-center text-gray-700 mb-6 font-bold" id="question-text">
+            معنی این کلمه چیست؟
+        </p>
+        
+        <div id="options" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        
+        <div id="result-message" class="hidden mt-6 text-center p-4 rounded-2xl">
+            <p class="text-2xl font-bold" id="result-text"></p>
+            <p class="text-lg mt-2" id="result-detail"></p>
+        </div>
+        
+        <button id="next-btn" onclick="nextQuestion()" class="hidden w-full mt-6 bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-xl font-bold py-4 rounded-2xl shadow-lg">
+            سؤال بعدی ➡️
+        </button>
+    </div>
+    
+    <!-- صفحه نتیجه -->
+    <div id="result-screen" class="game-card rounded-3xl p-6 md:p-8 hidden text-center">
+        <div class="text-6xl mb-4" id="final-emoji">🏆</div>
+        <h2 class="text-3xl font-black text-gray-800 mb-2" id="final-title">آفرین!</h2>
+        <p class="text-lg text-purple-600 font-bold mb-4" id="final-student-name"></p>
+        <p class="text-xl text-gray-600 mb-6" id="final-message">عالی بود!</p>
+        
+        <div class="bg-gradient-to-r from-yellow-100 to-orange-100 rounded-2xl p-6 mb-6">
+            <div class="text-4xl mb-2" id="final-stars">⭐⭐⭐</div>
+            <p class="text-2xl font-bold text-gray-800">امتیاز: <span id="final-score">0</span></p>
+            <p class="text-lg text-gray-600 mt-2">پاسخ درست: <span id="correct-answers">0</span> از <span id="total-answers">10</span></p>
+        </div>
+        
+        <div class="grid gap-3">
+            <button onclick="restartGame()" class="bg-gradient-to-r from-green-500 to-green-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg">
+                🔄 بازی دوباره
+            </button>
+            <button onclick="goToMenu()" class="bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg">
+                🏠 بازگشت به منو
+            </button>
+        </div>
+    </div>
+    
+    <!-- منوی بازی درست یا نادرست -->
+    <div id="tf-menu" class="game-card rounded-3xl p-6 md:p-8 hidden">
+        <button onclick="goToMenu()" class="back-btn flex items-center gap-2 text-gray-500 hover:text-purple-600 font-bold mb-4">
+            <span class="text-xl">→</span>
+            <span>بازگشت به منو</span>
+        </button>
+        
+        <h2 class="text-xl font-bold text-center text-gray-800 mb-4">✅❌ بازی درست یا نادرست</h2>
+        
+        <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl p-4 mb-4 text-right">
+            <p class="font-bold text-teal-700 mb-2">🧠 روش بازی:</p>
+            <p class="text-gray-700 text-sm">یک جفت کلمه نشان داده می‌شود. تو باید بگویی درست است یا نادرست.</p>
+            <p class="text-emerald-600 font-bold text-sm mt-2">مثال: شاد = خوشحال → ✅ درست</p>
+        </div>
+        
+        <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-4 mb-4">
+            <p class="text-center font-bold text-gray-700 mb-3">📝 نوع سؤال:</p>
+            <div class="grid grid-cols-3 gap-2" id="tf-type-btns">
+                <button onclick="selectTFType('meaning')" class="count-btn bg-white text-gray-700 font-bold py-2 px-2 rounded-xl border-2 border-purple-200 text-xs selected" data-type="meaning">📖 معنی</button>
+                <button onclick="selectTFType('antonym')" class="count-btn bg-white text-gray-700 font-bold py-2 px-2 rounded-xl border-2 border-purple-200 text-xs" data-type="antonym">↔️ متضاد</button>
+                <button onclick="selectTFType('family')" class="count-btn bg-white text-gray-700 font-bold py-2 px-2 rounded-xl border-2 border-purple-200 text-xs" data-type="family">👨‍👩‍👧‍👦 هم‌خانواده</button>
+            </div>
+        </div>
+        
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-4 mb-4">
+            <p class="text-center font-bold text-gray-700 mb-3">🎮 حالت بازی:</p>
+            <div class="grid grid-cols-2 gap-3" id="tf-mode-btns">
+                <button onclick="selectTFMode('practice')" class="count-btn bg-white text-gray-700 font-bold py-3 px-2 rounded-xl border-2 border-blue-200 selected" data-mode="practice">
+                    <div class="text-2xl mb-1">📝</div>
+                    <div class="text-sm">تمرینی</div>
+                    <div class="text-xs text-gray-500">بدون زمان</div>
+                </button>
+                <button onclick="selectTFMode('exam')" class="count-btn bg-white text-gray-700 font-bold py-3 px-2 rounded-xl border-2 border-blue-200" data-mode="exam">
+                    <div class="text-2xl mb-1">🎓</div>
+                    <div class="text-sm">آزمونی</div>
+                    <div class="text-xs text-gray-500">با تایمر</div>
+                </button>
+            </div>
+        </div>
+        
+        <div id="tf-time-setting" class="bg-gradient-to-r from-red-50 to-pink-50 rounded-2xl p-4 mb-4 hidden">
+            <p class="text-center font-bold text-gray-700 mb-3">⏱️ زمان هر سؤال:</p>
+            <div class="grid grid-cols-4 gap-2" id="tf-time-btns">
+                <button onclick="selectTFTime(5)" class="count-btn bg-white text-gray-700 font-bold py-2 rounded-xl border-2 border-red-200 text-xs" data-time="5">۵ ثانیه</button>
+                <button onclick="selectTFTime(10)" class="count-btn bg-white text-gray-700 font-bold py-2 rounded-xl border-2 border-red-200 text-xs selected" data-time="10">۱۰ ثانیه</button>
+                <button onclick="selectTFTime(15)" class="count-btn bg-white text-gray-700 font-bold py-2 rounded-xl border-2 border-red-200 text-xs" data-time="15">۱۵ ثانیه</button>
+                <button onclick="selectTFTime(20)" class="count-btn bg-white text-gray-700 font-bold py-2 rounded-xl border-2 border-red-200 text-xs" data-time="20">۲۰ ثانیه</button>
+            </div>
+        </div>
+        
+        <button onclick="startTrueFalseGame()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg">
+            🚀 شروع بازی
+        </button>
+    </div>
+    
+    <!-- تابلو امتیاز درست یا نادرست -->
+    <div id="tf-score-board" class="bg-white/90 backdrop-blur rounded-2xl p-4 mb-4 shadow-xl hidden">
+        <div class="flex justify-between items-center flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">✅</span>
+                <span class="font-bold text-lg text-green-600" id="tf-correct">0</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xl">❌</span>
+                <span class="font-bold text-lg text-red-600" id="tf-wrong">0</span>
+            </div>
+            <div class="flex items-center gap-2" id="tf-timer-container">
+                <span>⏱️</span>
+                <span class="font-bold text-lg text-blue-600" id="tf-timer">00:00</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-lg text-purple-600"><span id="tf-current">0</span>/<span id="tf-total">10</span></span>
+            </div>
+        </div>
+        <div class="mt-3 bg-gray-200 rounded-full h-3 overflow-hidden">
+            <div id="tf-progress-bar" class="progress-bar bg-gradient-to-r from-green-400 to-emerald-500 h-full rounded-full" style="width: 0%"></div>
+        </div>
+    </div>
+    
+    <!-- صفحه بازی درست یا نادرست -->
+    <div id="tf-game-screen" class="game-card rounded-3xl p-6 md:p-8 hidden">
+        <button onclick="exitTFGame()" class="back-btn flex items-center gap-2 text-gray-500 hover:text-red-500 font-bold mb-4">
+            <span class="text-xl">→</span>
+            <span>بازگشت به منو</span>
+        </button>
+        
+        <div id="tf-question-timer" class="hidden mb-4">
+            <div class="bg-gray-200 rounded-full h-3 overflow-hidden">
+                <div id="tf-question-timer-bar" class="bg-gradient-to-r from-green-400 to-red-500 h-full rounded-full transition-all duration-1000" style="width: 100%"></div>
+            </div>
+            <p class="text-center text-sm text-gray-600 mt-1">زمان: <span id="tf-remaining-time">10</span> ثانیه</p>
+        </div>
+        
+        <div class="bg-gradient-to-r from-indigo-100 to-purple-100 rounded-2xl p-6 mb-6 text-center">
+            <p class="text-lg text-gray-600 mb-4" id="tf-question-label">آیا این دو کلمه معنی یکسانی دارند؟</p>
+            <div class="flex items-center justify-center gap-4 flex-wrap">
+                <span class="bg-white text-2xl md:text-3xl font-black text-indigo-600 px-6 py-3 rounded-xl shadow-lg" id="tf-word1">کلمه</span>
+                <span class="text-3xl">=</span>
+                <span class="bg-white text-2xl md:text-3xl font-black text-purple-600 px-6 py-3 rounded-xl shadow-lg" id="tf-word2">معنی</span>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <button onclick="answerTF(true)" id="tf-btn-true" class="tf-btn bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xl font-bold py-6 rounded-2xl shadow-lg">
+                ✅ درست
+            </button>
+            <button onclick="answerTF(false)" id="tf-btn-false" class="tf-btn bg-gradient-to-r from-red-500 to-rose-600 text-white text-xl font-bold py-6 rounded-2xl shadow-lg">
+                ❌ نادرست
+            </button>
+        </div>
+        
+        <div id="tf-result-message" class="hidden text-center p-4 rounded-2xl mb-4">
+            <p class="text-2xl font-bold" id="tf-result-text"></p>
+            <p class="text-lg mt-2" id="tf-result-detail"></p>
+        </div>
+        
+        <button id="tf-next-btn" onclick="nextTFQuestion()" class="hidden w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-xl font-bold py-4 rounded-2xl shadow-lg">
+            سؤال بعدی ➡️
+        </button>
+    </div>
+    
+    <!-- صفحه نتیجه درست یا نادرست -->
+    <div id="tf-result-screen" class="game-card rounded-3xl p-6 md:p-8 hidden text-center">
+        <div class="text-6xl mb-4" id="tf-final-emoji">🏆</div>
+        <h2 class="text-3xl font-black text-gray-800 mb-2" id="tf-final-title">آفرین!</h2>
+        <p class="text-lg text-purple-600 font-bold mb-4" id="tf-final-student-name"></p>
+        
+        <div class="bg-gradient-to-r from-emerald-100 to-teal-100 rounded-2xl p-6 mb-6">
+            <div class="text-4xl mb-2" id="tf-final-stars">⭐⭐⭐</div>
+            <div class="grid grid-cols-2 gap-4 mt-4">
+                <div class="bg-white rounded-xl p-3">
+                    <p class="text-gray-600 text-sm">درست</p>
+                    <p class="text-2xl font-bold text-green-600" id="tf-final-correct">0</p>
+                </div>
+                <div class="bg-white rounded-xl p-3">
+                    <p class="text-gray-600 text-sm">نادرست</p>
+                    <p class="text-2xl font-bold text-red-600" id="tf-final-wrong">0</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-3 mt-4" id="tf-final-time-container">
+                <p class="text-gray-600 text-sm">زمان کل</p>
+                <p class="text-2xl font-bold text-blue-600" id="tf-final-time">00:00</p>
+            </div>
+        </div>
+        
+        <div class="grid gap-3">
+            <button onclick="restartTFGame()" class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg">
+                🔄 بازی دوباره
+            </button>
+            <button onclick="goToMenu()" class="bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg">
+                🏠 بازگشت به منو
+            </button>
+        </div>
+    </div>
+    
+    <!-- منوی بازی کارت حافظه -->
+    <div id="memory-menu" class="game-card rounded-3xl p-6 md:p-8 hidden">
+        <button onclick="goToMenu()" class="back-btn flex items-center gap-2 text-gray-500 hover:text-purple-600 font-bold mb-4">
+            <span class="text-xl">→</span>
+            <span>بازگشت به منو</span>
+        </button>
+        
+        <h2 class="text-xl font-bold text-center text-gray-800 mb-4">🎴 بازی کارت‌های حافظه</h2>
+        
+        <div class="bg-gradient-to-r from-cyan-50 to-teal-50 rounded-2xl p-4 mb-4 text-right">
+            <p class="font-bold text-teal-700 mb-2">📋 قوانین:</p>
+            <ul class="text-gray-700 text-sm space-y-1">
+                <li>🔹 هر بار دو کارت را باز کن</li>
+                <li>🔹 اگر جفت باشند، می‌مانند</li>
+                <li>🔹 هدف: پیدا کردن همه جفت‌ها</li>
+            </ul>
+        </div>
+        
+        <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-4 mb-4">
+            <p class="text-center font-bold text-gray-700 mb-3">🔗 نوع جفت‌سازی:</p>
+            <div class="grid grid-cols-3 gap-2" id="memory-type-btns">
+                <button onclick="selectMemoryType('meaning')" class="count-btn bg-white text-gray-700 font-bold py-2 px-2 rounded-xl border-2 border-purple-200 text-xs selected" data-type="meaning">📖 معنی</button>
+                <button onclick="selectMemoryType('antonym')" class="count-btn bg-white text-gray-700 font-bold py-2 px-2 rounded-xl border-2 border-purple-200 text-xs" data-type="antonym">↔️ متضاد</button>
+                <button onclick="selectMemoryType('family')" class="count-btn bg-white text-gray-700 font-bold py-2 px-2 rounded-xl border-2 border-purple-200 text-xs" data-type="family">👨‍👩‍👧‍👦 هم‌خانواده</button>
+            </div>
+        </div>
+        
+        <div class="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-2xl p-4 mb-4">
+            <p class="text-center font-bold text-gray-700 mb-3">🎴 تعداد کارت:</p>
+            <div class="grid grid-cols-4 gap-2" id="memory-count-btns">
+                <button onclick="selectMemoryCount(10)" class="count-btn bg-white text-gray-700 font-bold py-2 rounded-xl border-2 border-orange-200 text-xs selected" data-count="10">۱۰</button>
+                <button onclick="selectMemoryCount(16)" class="count-btn bg-white text-gray-700 font-bold py-2 rounded-xl border-2 border-orange-200 text-xs" data-count="16">۱۶</button>
+                <button onclick="selectMemoryCount(20)" class="count-btn bg-white text-gray-700 font-bold py-2 rounded-xl border-2 border-orange-200 text-xs" data-count="20">۲۰</button>
+                <button onclick="selectMemoryCount(30)" class="count-btn bg-white text-gray-700 font-bold py-2 rounded-xl border-2 border-orange-200 text-xs" data-count="30">۳۰</button>
+            </div>
+        </div>
+        
+        <button onclick="startMemoryGame()" class="w-full bg-gradient-to-r from-purple-500 to-pink-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg">
+            🚀 شروع بازی
+        </button>
+    </div>
+    
+    <!-- تابلو امتیاز کارت حافظه -->
+    <div id="memory-score-board" class="bg-white/90 backdrop-blur rounded-2xl p-4 mb-4 shadow-xl hidden">
+        <div class="flex justify-between items-center flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+                <span>🎴</span>
+                <span class="font-bold text-purple-600"><span id="memory-pairs">0</span>/<span id="memory-total-pairs">0</span></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span>تلاش:</span>
+                <span class="font-bold text-orange-600" id="memory-moves">0</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span>⏱️</span>
+                <span class="font-bold text-blue-600" id="memory-timer">00:00</span>
+            </div>
+        </div>
+        <div class="mt-3 bg-gray-200 rounded-full h-3 overflow-hidden">
+            <div id="memory-progress-bar" class="progress-bar bg-gradient-to-r from-pink-400 to-purple-500 h-full rounded-full" style="width: 0%"></div>
+        </div>
+    </div>
+    
+    <!-- صفحه بازی کارت حافظه -->
+    <div id="memory-game-screen" class="game-card rounded-3xl p-4 md:p-6 hidden">
+        <button onclick="exitMemoryGame()" class="back-btn flex items-center gap-2 text-gray-500 hover:text-red-500 font-bold mb-4">
+            <span class="text-xl">→</span>
+            <span>بازگشت</span>
+        </button>
+        
+        <div id="memory-cards-container" class="grid gap-2 md:gap-3"></div>
+    </div>
+    
+    <!-- صفحه نتیجه بازی کارت -->
+    <div id="memory-result-screen" class="game-card rounded-3xl p-6 md:p-8 hidden text-center">
+        <div class="text-6xl mb-4" id="memory-final-emoji">🏆</div>
+        <h2 class="text-3xl font-black text-gray-800 mb-2" id="memory-final-title">آفرین!</h2>
+        <p class="text-lg text-purple-600 font-bold mb-4" id="memory-final-student-name"></p>
+        
+        <div class="bg-gradient-to-r from-cyan-100 to-teal-100 rounded-2xl p-6 mb-6">
+            <div class="text-4xl mb-2" id="memory-final-stars">⭐⭐⭐</div>
+            <div class="grid grid-cols-2 gap-4 mt-4">
+                <div class="bg-white rounded-xl p-3">
+                    <p class="text-gray-600 text-sm">تلاش</p>
+                    <p class="text-2xl font-bold text-orange-600" id="memory-final-moves">0</p>
+                </div>
+                <div class="bg-white rounded-xl p-3">
+                    <p class="text-gray-600 text-sm">زمان</p>
+                    <p class="text-2xl font-bold text-blue-600" id="memory-final-time">00:00</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid gap-3">
+            <button onclick="restartMemoryGame()" class="bg-gradient-to-r from-purple-500 to-pink-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg">
+                🔄 بازی دوباره
+            </button>
+            <button onclick="goToMenu()" class="bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg">
+                🏠 بازگشت به منو
+            </button>
+        </div>
+    </div>
+    
+    <!-- فوتر -->
+    <footer class="mt-6 text-center">
+        <div class="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-lg">
+            <p class="text-gray-700 font-bold text-sm">🎓 طراحی و توسعه: آموزگار چندپایه</p>
+            <p class="text-purple-600 font-black text-base mt-1">آقای احمد عزیزی‌پور</p>
+            <p class="text-gray-600 text-sm mt-1">🏫 دبستان شهید یزدان‌پناه</p>
+            <p class="text-gray-500 text-xs">📍 شهرستان بهبهان - شهر تشان</p>
+        </div>
+    </footer>
+    
+</div>
+
+<script>
+// توابع کمکی
+function hideAllScreens() {
+    const screens = ['student-info-screen', 'chapter-screen', 'lesson-screen', 'main-menu', 
+                     'game-screen', 'result-screen', 'score-board', 'tf-menu', 'tf-game-screen', 
+                     'tf-result-screen', 'tf-score-board', 'memory-menu', 'memory-game-screen', 
+                     'memory-result-screen', 'memory-score-board'];
+    screens.forEach(id => document.getElementById(id).classList.add('hidden'));
+}
+
+function createConfetti() {
+    const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#fd79a8'];
+    for (let i = 0; i < 10; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece';
+        confetti.style.left = (Math.random() * 100) + '%';
+        confetti.style.top = '50%';
+        confetti.style.width = (Math.random() * 10 + 5) + 'px';
+        confetti.style.height = (Math.random() * 10 + 5) + 'px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        confetti.style.zIndex = '1000';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 1000);
+    }
+}
+
+// ذخیره اطلاعات دانش‌آموز
+function saveStudentInfo() {
+    studentName = document.getElementById('student-name').value.trim();
+    studentClass = document.getElementById('student-class').value.trim();
+    
+    if (!studentName || !studentClass) {
+        sound.playBack();
+        alert('لطفاً نام و کلاس را وارد کنید');
+        return;
+    }
+    
+    sound.playConfirm();
+    localStorage.setItem('studentName', studentName);
+    localStorage.setItem('studentClass', studentClass);
+    
+    document.getElementById('display-student-name').textContent = studentName;
+    document.getElementById('display-student-class').textContent = studentClass;
+    document.getElementById('student-display').classList.remove('hidden');
+    
+    showChapterScreen();
+}
+
+function changeStudent() {
+    hideAllScreens();
+    document.getElementById('student-info-screen').classList.remove('hidden');
+    document.getElementById('student-display').classList.add('hidden');
+}
+
+// نمایش صفحه فصل‌ها
+function showChapterScreen() {
+    hideAllScreens();
+    document.getElementById('chapter-screen').classList.remove('hidden');
+    renderChapters();
+}
+
+function renderChapters() {
+    const container = document.getElementById('chapters-container');
+    container.innerHTML = '';
+    
+    chapters.forEach(chapter => {
+        const btn = document.createElement('button');
+        btn.className = `chapter-btn w-full bg-gradient-to-r ${chapter.color} text-white font-bold py-4 px-6 rounded-2xl shadow-lg text-right ${!chapter.available ? 'locked opacity-60' : ''}`;
+        btn.disabled = !chapter.available;
+        btn.innerHTML = `
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">${chapter.icon}</span>
+                <div>
+                    <div class="text-lg">${chapter.title}</div>
+                    ${!chapter.available ? '<div class="text-xs opacity-80">🔒 در آپدیت بعدی اضافه می‌شود</div>' : `<div class="text-xs opacity-80">${chapter.lessons.length} درس</div>`}
+                </div>
+            </div>
+        `;
+        if (chapter.available) {
+            btn.onclick = () => selectChapter(chapter);
+        }
+        container.appendChild(btn);
+    });
+}
+
+function selectChapter(chapter) {
+    sound.playChapterSelect();
+    selectedChapter = chapter;
+    showLessonScreen();
+}
+
+// نمایش صفحه درس‌ها
+function showLessonScreen() {
+    hideAllScreens();
+    document.getElementById('lesson-screen').classList.remove('hidden');
+    document.getElementById('chapter-title').textContent = selectedChapter.title;
+    renderLessons();
+}
+
+function renderLessons() {
+    const container = document.getElementById('lessons-container');
+    container.innerHTML = '';
+    
+    selectedChapter.lessons.forEach(lesson => {
+        const totalWords = lesson.meanings.length + lesson.antonyms.length + lesson.families.length;
+        const btn = document.createElement('button');
+        btn.className = 'lesson-btn w-full bg-white hover:bg-gray-50 border-2 border-gray-200 font-bold py-4 px-6 rounded-2xl shadow text-right';
+        btn.innerHTML = `
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">${lesson.icon}</span>
+                <div class="flex-1">
+                    <div class="text-gray-800">${lesson.title}</div>
+                    ${lesson.isFree ? '<div class="text-xs text-orange-500">📝 محتوا بر عهده دانش‌آموز است</div>' : `<div class="text-xs text-gray-500">${totalWords} کلمه</div>`}
+                </div>
+            </div>
+        `;
+        btn.onclick = () => selectLesson(lesson);
+        container.appendChild(btn);
+    });
+}
+
+function selectLesson(lesson) {
+    if (lesson.isFree) {
+        sound.playBack();
+        alert('📝 این درس آزاد است.\n\nمحتوای این درس بر عهده خود دانش‌آموز می‌باشد.');
+        return;
+    }
+    
+    if (lesson.meanings.length === 0 && lesson.antonyms.length === 0 && lesson.families.length === 0) {
+        sound.playBack();
+        alert('⚠️ هنوز کلمه‌ای برای این درس ثبت نشده است.');
+        return;
+    }
+    
+    sound.playLessonSelect();
+    selectedLesson = lesson;
+    document.getElementById('display-lesson-name').textContent = lesson.title;
+    document.getElementById('lesson-display').classList.remove('hidden');
+    showMainMenu();
+}
+
+function goToChapters() {
+    sound.playBack();
+    document.getElementById('lesson-display').classList.add('hidden');
+    showChapterScreen();
+}
+
+function goToLessons() {
+    sound.playBack();
+    showLessonScreen();
+}
+
+// نمایش منوی اصلی
+function showMainMenu() {
+    hideAllScreens();
+    document.getElementById('main-menu').classList.remove('hidden');
+    updateWordCounts();
+}
+
+function updateWordCounts() {
+    document.getElementById('meaning-count').textContent = `(${selectedLesson.meanings.length} کلمه)`;
+    document.getElementById('antonym-count').textContent = `(${selectedLesson.antonyms.length} کلمه)`;
+    document.getElementById('family-count').textContent = `(${selectedLesson.families.length} کلمه)`;
+}
+
+function selectCount(count) {
+    sound.playPop();
+    selectedQuestionCount = count;
+    document.querySelectorAll('#question-counts .count-btn').forEach(btn => {
+        btn.classList.remove('selected');
+        if (btn.dataset.count == count) btn.classList.add('selected');
+    });
+}
+
+function goToMenu() {
+    sound.playBack();
+    clearAllTimers();
+    showMainMenu();
+}
+
+function clearAllTimers() {
+    if (memoryTimer) { clearInterval(memoryTimer); memoryTimer = null; }
+    if (tfTimer) { clearInterval(tfTimer); tfTimer = null; }
+    if (tfQuestionTimer) { clearInterval(tfQuestionTimer); tfQuestionTimer = null; }
+}
+
+// بازی چهارگزینه‌ای
+function getWordList(mode) {
+    switch(mode) {
+        case 'meaning': return selectedLesson.meanings;
+        case 'antonym': return selectedLesson.antonyms;
+        case 'family': return selectedLesson.families;
+        default: return selectedLesson.meanings;
+    }
+}
+
+function startGame(mode) {
+    currentMode = mode;
+    currentQuestion = 0;
+    score = 0;
+    stars = 0;
+    correctAnswers = 0;
+    
+    const wordList = getWordList(mode);
+    if (wordList.length === 0) {
+        alert('کلمه‌ای برای این بخش وجود ندارد!');
+        return;
+    }
+    
+    totalQuestions = Math.min(selectedQuestionCount, wordList.length);
+    currentWordList = [...wordList].sort(() => Math.random() - 0.5).slice(0, totalQuestions);
+    
+    sound.playStart(); // صدای شروع بازی
+    
+    hideAllScreens();
+    document.getElementById('game-screen').classList.remove('hidden');
+    document.getElementById('score-board').classList.remove('hidden');
+    document.getElementById('total-q').textContent = totalQuestions;
+    
+    updateScoreBoard();
+    showQuestion();
+}
+
+function showQuestion() {
+    answered = false;
+    const wordObj = currentWordList[currentQuestion];
+    let questionType, questionText, correctAnswer;
+    
+    switch(currentMode) {
+        case 'meaning':
+            questionType = '📖 معنی کلمه';
+            questionText = `معنی «${wordObj.word}» چیست؟`;
+            correctAnswer = wordObj.meaning;
+            break;
+        case 'antonym':
+            questionType = '↔️ متضاد';
+            questionText = `متضاد «${wordObj.word}» چیست؟`;
+            correctAnswer = wordObj.antonym;
+            break;
+        case 'family':
+            questionType = '👨‍👩‍👧‍👦 هم‌خانواده';
+            questionText = `هم‌خانواده «${wordObj.word}» چیست؟`;
+            correctAnswer = wordObj.family;
+            break;
+    }
+    
+    document.getElementById('question-type').querySelector('span').textContent = questionType;
+    document.getElementById('main-word').textContent = wordObj.word;
+    document.getElementById('question-text').textContent = questionText;
+    
+    const options = generateOptions(correctAnswer, currentMode);
+    const optionsContainer = document.getElementById('options');
+    optionsContainer.innerHTML = '';
+    
+    options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-option bg-gradient-to-r from-slate-100 to-slate-200 text-gray-800 text-lg font-bold py-4 px-6 rounded-2xl shadow-md border-2 border-slate-300';
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option, correctAnswer, btn);
+        optionsContainer.appendChild(btn);
+    });
+    
+    document.getElementById('result-message').classList.add('hidden');
+    document.getElementById('next-btn').classList.add('hidden');
+    document.getElementById('current-q').textContent = currentQuestion + 1;
+    updateProgressBar();
+}
+
+function generateOptions(correct, mode) {
+    const options = [correct];
+    const wordList = getWordList(mode);
+    const allAnswers = wordList.map(w => {
+        switch(mode) {
+            case 'meaning': return w.meaning;
+            case 'antonym': return w.antonym;
+            case 'family': return w.family;
+        }
+    }).filter(a => a !== correct);
+    
+    const shuffled = allAnswers.sort(() => Math.random() - 0.5);
+    while (options.length < 4 && shuffled.length > 0) {
+        const ans = shuffled.pop();
+        if (!options.includes(ans)) options.push(ans);
+    }
+    
+    return options.sort(() => Math.random() - 0.5);
+}
+
+function checkAnswer(selected, correct, btn) {
+    if (answered) return;
+    answered = true;
+    
+    document.querySelectorAll('#options button').forEach(b => b.style.pointerEvents = 'none');
+    
+    const resultMessage = document.getElementById('result-message');
+    const resultText = document.getElementById('result-text');
+    const resultDetail = document.getElementById('result-detail');
+    
+    if (selected === correct) {
+        btn.classList.add('correct-answer');
+        score += 10;
+        correctAnswers++;
+        if (correctAnswers % 3 === 0) {
+            stars++;
+            sound.playStar(); // صدای ستاره
+        }
+        
+        sound.playCorrect(); // صدای جواب درست
+        resultMessage.className = 'mt-6 text-center p-4 rounded-2xl bg-green-100 border-2 border-green-400';
+        resultText.textContent = encouragements[Math.floor(Math.random() * encouragements.length)];
+        resultText.className = 'text-2xl font-bold text-green-600';
+        resultDetail.textContent = '';
+        createConfetti();
+    } else {
+        btn.classList.add('wrong-answer');
+        sound.playWrong(); // صدای جواب غلط
+        document.querySelectorAll('#options button').forEach(b => {
+            if (b.textContent === correct) b.classList.add('correct-answer');
+        });
+        
+        resultMessage.className = 'mt-6 text-center p-4 rounded-2xl bg-orange-100 border-2 border-orange-400';
+        resultText.textContent = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+        resultText.className = 'text-2xl font-bold text-orange-600';
+        resultDetail.textContent = `جواب درست: ${correct}`;
+    }
+    
+    resultMessage.classList.remove('hidden');
+    document.getElementById('next-btn').classList.remove('hidden');
+    updateScoreBoard();
+}
+
+function nextQuestion() {
+    sound.playMenuSelect();
+    currentQuestion++;
+    if (currentQuestion >= totalQuestions) {
+        showResults();
+    } else {
+        sound.playNewQuestion();
+        showQuestion();
+    }
+}
+
+function exitGame() {
+    if (confirm('از بازی خارج شوید؟')) showResults();
+}
+
+function showResults() {
+    hideAllScreens();
+    document.getElementById('result-screen').classList.remove('hidden');
+    
+    sound.playVictory(); // صدای پیروزی
+    
+    const answeredQ = currentQuestion + (answered ? 1 : 0);
+    const percentage = answeredQ > 0 ? (correctAnswers / answeredQ) * 100 : 0;
+    
+    let emoji, title, message;
+    if (percentage >= 90) { emoji = '🏆'; title = 'فوق‌العاده!'; message = 'نابغه‌ای!'; }
+    else if (percentage >= 70) { emoji = '🌟'; title = 'عالی!'; message = 'خیلی خوب بود!'; }
+    else if (percentage >= 50) { emoji = '😊'; title = 'خوب بود!'; message = 'ادامه بده!'; }
+    else { emoji = '💪'; title = 'تلاش کن!'; message = 'دوباره امتحان کن!'; }
+    
+    document.getElementById('final-emoji').textContent = emoji;
+    document.getElementById('final-title').textContent = title;
+    document.getElementById('final-student-name').textContent = studentName + ' عزیز';
+    document.getElementById('final-message').textContent = message;
+    document.getElementById('final-score').textContent = score;
+    document.getElementById('correct-answers').textContent = correctAnswers;
+    document.getElementById('total-answers').textContent = answeredQ;
+    
+    const starCount = Math.min(5, Math.floor(percentage / 20));
+    document.getElementById('final-stars').textContent = '⭐'.repeat(starCount) + '☆'.repeat(5 - starCount);
+}
+
+function restartGame() {
+    startGame(currentMode);
+}
+
+function updateScoreBoard() {
+    document.getElementById('score').textContent = score;
+    document.getElementById('stars-count').textContent = stars;
+}
+
+function updateProgressBar() {
+    const progress = (currentQuestion / totalQuestions) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+}
+
+// بازی درست یا نادرست
+function showTrueFalseMenu() {
+    hideAllScreens();
+    document.getElementById('tf-menu').classList.remove('hidden');
+}
+
+function selectTFType(type) {
+    sound.playPop();
+    tfType = type;
+    document.querySelectorAll('#tf-type-btns .count-btn').forEach(btn => {
+        btn.classList.remove('selected');
+        if (btn.dataset.type === type) btn.classList.add('selected');
+    });
+}
+
+function selectTFMode(mode) {
+    sound.playMenuSelect();
+    tfMode = mode;
+    document.querySelectorAll('#tf-mode-btns .count-btn').forEach(btn => {
+        btn.classList.remove('selected');
+        if (btn.dataset.mode === mode) btn.classList.add('selected');
+    });
+    document.getElementById('tf-time-setting').classList.toggle('hidden', mode !== 'exam');
+}
+
+function selectTFTime(time) {
+    sound.playPop();
+    tfTimePerQuestion = time;
+    document.querySelectorAll('#tf-time-btns .count-btn').forEach(btn => {
+        btn.classList.remove('selected');
+        if (btn.dataset.time == time) btn.classList.add('selected');
+    });
+}
+
+function startTrueFalseGame() {
+    const wordList = getWordList(tfType);
+    if (wordList.length < 2) {
+        alert('کلمات کافی نیست!');
+        return;
+    }
+    
+    sound.playStart(); // صدای شروع بازی
+    
+    tfCurrentQuestion = 0;
+    tfCorrect = 0;
+    tfWrong = 0;
+    tfSeconds = 0;
+    tfQuestions = [];
+    
+    tfCount = Math.min(10, wordList.length);
+    const selected = [...wordList].sort(() => Math.random() - 0.5).slice(0, tfCount);
+    
+    selected.forEach(wordObj => {
+        const isCorrect = Math.random() > 0.5;
+        let word2;
+        
+        if (isCorrect) {
+            switch(tfType) {
+                case 'meaning': word2 = wordObj.meaning; break;
+                case 'antonym': word2 = wordObj.antonym; break;
+                case 'family': word2 = wordObj.family; break;
+            }
+        } else {
+            const others = wordList.filter(w => w.word !== wordObj.word);
+            const random = others[Math.floor(Math.random() * others.length)];
+            switch(tfType) {
+                case 'meaning': word2 = random.meaning; break;
+                case 'antonym': word2 = random.antonym; break;
+                case 'family': word2 = random.family; break;
+            }
+        }
+        
+        tfQuestions.push({ word1: wordObj.word, word2, isCorrect });
+    });
+    
+    hideAllScreens();
+    document.getElementById('tf-game-screen').classList.remove('hidden');
+    document.getElementById('tf-score-board').classList.remove('hidden');
+    
+    document.getElementById('tf-correct').textContent = '0';
+    document.getElementById('tf-wrong').textContent = '0';
+    document.getElementById('tf-current').textContent = '1';
+    document.getElementById('tf-total').textContent = tfCount;
+    document.getElementById('tf-progress-bar').style.width = '0%';
+    
+    if (tfMode === 'practice') {
+        document.getElementById('tf-timer-container').classList.add('hidden');
+        document.getElementById('tf-question-timer').classList.add('hidden');
+    } else {
+        document.getElementById('tf-timer-container').classList.remove('hidden');
+        document.getElementById('tf-question-timer').classList.remove('hidden');
+        startTFTimer();
+    }
+    
+    showTFQuestion();
+}
+
+function startTFTimer() {
+    if (tfTimer) clearInterval(tfTimer);
+    tfTimer = setInterval(() => {
+        tfSeconds++;
+        const mins = Math.floor(tfSeconds / 60).toString().padStart(2, '0');
+        const secs = (tfSeconds % 60).toString().padStart(2, '0');
+        document.getElementById('tf-timer').textContent = `${mins}:${secs}`;
+    }, 1000);
+}
+
+function startTFQuestionTimer() {
+    if (tfQuestionTimer) clearInterval(tfQuestionTimer);
+    tfRemainingTime = tfTimePerQuestion;
+    document.getElementById('tf-remaining-time').textContent = tfRemainingTime;
+    document.getElementById('tf-question-timer-bar').style.width = '100%';
+    
+    tfQuestionTimer = setInterval(() => {
+        tfRemainingTime--;
+        document.getElementById('tf-remaining-time').textContent = tfRemainingTime;
+        document.getElementById('tf-question-timer-bar').style.width = (tfRemainingTime / tfTimePerQuestion * 100) + '%';
+        
+        if (tfRemainingTime <= 0) {
+            clearInterval(tfQuestionTimer);
+            if (!tfAnswered) {
+                tfAnswered = true;
+                tfWrong++;
+                showTFResult(false, true);
+            }
+        }
+    }, 1000);
+}
+
+function showTFQuestion() {
+    tfAnswered = false;
+    const q = tfQuestions[tfCurrentQuestion];
+    tfCurrentCorrectAnswer = q.isCorrect;
+    
+    let label;
+    switch(tfType) {
+        case 'meaning': label = 'آیا این دو معنی یکسانی دارند؟'; break;
+        case 'antonym': label = 'آیا این دو متضاد هستند؟'; break;
+        case 'family': label = 'آیا این دو هم‌خانواده هستند؟'; break;
+    }
+    
+    document.getElementById('tf-question-label').textContent = label;
+    document.getElementById('tf-word1').textContent = q.word1;
+    document.getElementById('tf-word2').textContent = q.word2;
+    
+    document.getElementById('tf-btn-true').disabled = false;
+    document.getElementById('tf-btn-false').disabled = false;
+    document.getElementById('tf-btn-true').className = 'tf-btn bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xl font-bold py-6 rounded-2xl shadow-lg';
+    document.getElementById('tf-btn-false').className = 'tf-btn bg-gradient-to-r from-red-500 to-rose-600 text-white text-xl font-bold py-6 rounded-2xl shadow-lg';
+    
+    document.getElementById('tf-result-message').classList.add('hidden');
+    document.getElementById('tf-next-btn').classList.add('hidden');
+    document.getElementById('tf-current').textContent = tfCurrentQuestion + 1;
+    document.getElementById('tf-progress-bar').style.width = (tfCurrentQuestion / tfCount * 100) + '%';
+    
+    if (tfMode === 'exam') startTFQuestionTimer();
+}
+
+function answerTF(answer) {
+    if (tfAnswered) return;
+    tfAnswered = true;
+    if (tfQuestionTimer) clearInterval(tfQuestionTimer);
+    
+    const isCorrect = answer === tfCurrentCorrectAnswer;
+    if (isCorrect) tfCorrect++; else tfWrong++;
+    
+    document.getElementById('tf-correct').textContent = tfCorrect;
+    document.getElementById('tf-wrong').textContent = tfWrong;
+    document.getElementById('tf-btn-true').disabled = true;
+    document.getElementById('tf-btn-false').disabled = true;
+    
+    showTFResult(isCorrect, false);
+}
+
+function showTFResult(isCorrect, timeout) {
+    if (tfCurrentCorrectAnswer) {
+        document.getElementById('tf-btn-true').classList.add('correct-answer');
+        if (!isCorrect) document.getElementById('tf-btn-false').classList.add('wrong-answer');
+    } else {
+        document.getElementById('tf-btn-false').classList.add('correct-answer');
+        if (!isCorrect) document.getElementById('tf-btn-true').classList.add('wrong-answer');
+    }
+    
+    const resultMessage = document.getElementById('tf-result-message');
+    const resultText = document.getElementById('tf-result-text');
+    const resultDetail = document.getElementById('tf-result-detail');
+    
+    if (isCorrect) {
+        sound.playCorrect(); // صدای جواب درست
+        resultMessage.className = 'text-center p-4 rounded-2xl mb-4 bg-green-100 border-2 border-green-400';
+        resultText.textContent = encouragements[Math.floor(Math.random() * encouragements.length)];
+        resultText.className = 'text-2xl font-bold text-green-600';
+        resultDetail.textContent = '';
+        createConfetti();
+    } else {
+        if (timeout) {
+            sound.playTimeout(); // صدای تمام شدن زمان
+        } else {
+            sound.playWrong(); // صدای جواب غلط
+        }
+        resultMessage.className = 'text-center p-4 rounded-2xl mb-4 bg-orange-100 border-2 border-orange-400';
+        resultText.textContent = timeout ? '⏰ وقت تمام شد!' : wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+        resultText.className = 'text-2xl font-bold text-orange-600';
+        resultDetail.textContent = `جواب: ${tfCurrentCorrectAnswer ? '✅ درست' : '❌ نادرست'}`;
+    }
+    
+    resultMessage.classList.remove('hidden');
+    document.getElementById('tf-next-btn').classList.remove('hidden');
+}
+
+function nextTFQuestion() {
+    tfCurrentQuestion++;
+    if (tfCurrentQuestion >= tfCount) showTFResults();
+    else showTFQuestion();
+}
+
+function exitTFGame() {
+    if (confirm('از بازی خارج شوید؟')) showTFResults();
+}
+
+function showTFResults() {
+    clearAllTimers();
+    hideAllScreens();
+    document.getElementById('tf-result-screen').classList.remove('hidden');
+    
+    const percentage = (tfCorrect / tfCount) * 100;
+    let emoji, title, starCount;
+    
+    if (percentage >= 90) { emoji = '🏆'; title = 'فوق‌العاده!'; starCount = 5; }
+    else if (percentage >= 70) { emoji = '🌟'; title = 'عالی!'; starCount = 4; }
+    else if (percentage >= 50) { emoji = '😊'; title = 'خوب!'; starCount = 3; }
+    else { emoji = '💪'; title = 'تلاش کن!'; starCount = 2; }
+    
+    document.getElementById('tf-final-emoji').textContent = emoji;
+    document.getElementById('tf-final-title').textContent = title;
+    document.getElementById('tf-final-student-name').textContent = studentName + ' عزیز';
+    document.getElementById('tf-final-correct').textContent = tfCorrect;
+    document.getElementById('tf-final-wrong').textContent = tfWrong;
+    
+    if (tfMode === 'exam') {
+        document.getElementById('tf-final-time-container').classList.remove('hidden');
+        const mins = Math.floor(tfSeconds / 60).toString().padStart(2, '0');
+        const secs = (tfSeconds % 60).toString().padStart(2, '0');
+        document.getElementById('tf-final-time').textContent = `${mins}:${secs}`;
+    } else {
+        document.getElementById('tf-final-time-container').classList.add('hidden');
+    }
+    
+    document.getElementById('tf-final-stars').textContent = '⭐'.repeat(starCount) + '☆'.repeat(5 - starCount);
+}
+
+function restartTFGame() {
+    startTrueFalseGame();
+}
+
+// بازی کارت حافظه
+function showMemoryMenu() {
+    hideAllScreens();
+    document.getElementById('memory-menu').classList.remove('hidden');
+}
+
+function selectMemoryType(type) {
+    sound.playPop();
+    memoryType = type;
+    document.querySelectorAll('#memory-type-btns .count-btn').forEach(btn => {
+        btn.classList.remove('selected');
+        if (btn.dataset.type === type) btn.classList.add('selected');
+    });
+}
+
+function selectMemoryCount(count) {
+    sound.playPop();
+    memoryCardCount = count;
+    document.querySelectorAll('#memory-count-btns .count-btn').forEach(btn => {
+        btn.classList.remove('selected');
+        if (btn.dataset.count == count) btn.classList.add('selected');
+    });
+}
+
+function startMemoryGame() {
+    const wordList = getWordList(memoryType);
+    totalPairs = memoryCardCount / 2;
+    
+    if (wordList.length < totalPairs) {
+        alert('کلمات کافی نیست!');
+        return;
+    }
+    
+    sound.playStart(); // صدای شروع بازی
+    
+    memoryCards = [];
+    flippedCards = [];
+    matchedPairs = 0;
+    memoryMoves = 0;
+    memorySeconds = 0;
+    canFlip = true;
+    
+    const selected = [...wordList].sort(() => Math.random() - 0.5).slice(0, totalPairs);
+    
+    selected.forEach((wordObj, i) => {
+        memoryCards.push({ id: i * 2, pairId: i, type: 'word', text: wordObj.word, matched: false });
+        
+        let pairText;
+        switch(memoryType) {
+            case 'meaning': pairText = wordObj.meaning; break;
+            case 'antonym': pairText = wordObj.antonym; break;
+            case 'family': pairText = wordObj.family; break;
+        }
+        memoryCards.push({ id: i * 2 + 1, pairId: i, type: memoryType, text: pairText, matched: false });
+    });
+    
+    memoryCards.sort(() => Math.random() - 0.5);
+    
+    hideAllScreens();
+    document.getElementById('memory-game-screen').classList.remove('hidden');
+    document.getElementById('memory-score-board').classList.remove('hidden');
+    
+    document.getElementById('memory-pairs').textContent = '0';
+    document.getElementById('memory-total-pairs').textContent = totalPairs;
+    document.getElementById('memory-moves').textContent = '0';
+    document.getElementById('memory-timer').textContent = '00:00';
+    document.getElementById('memory-progress-bar').style.width = '0%';
+    
+    renderMemoryCards();
+    startMemoryTimer();
+}
+
+function renderMemoryCards() {
+    const container = document.getElementById('memory-cards-container');
+    let cols = memoryCardCount <= 10 ? 'grid-cols-5' : memoryCardCount <= 16 ? 'grid-cols-4' : 'grid-cols-5';
+    let height = memoryCardCount <= 16 ? 'h-20 md:h-24' : 'h-16 md:h-20';
+    
+    container.className = `grid ${cols} gap-2 md:gap-3`;
+    container.innerHTML = '';
+    
+    memoryCards.forEach(card => {
+        const el = document.createElement('div');
+        el.className = `memory-card ${height}`;
+        el.dataset.id = card.id;
+        el.innerHTML = `
+            <div class="memory-card-inner">
+                <div class="memory-card-front">❓</div>
+                <div class="memory-card-back text-xs md:text-sm">${card.text}</div>
+            </div>
+        `;
+        el.onclick = () => flipCard(card.id);
+        container.appendChild(el);
+    });
+}
+
+function startMemoryTimer() {
+    if (memoryTimer) clearInterval(memoryTimer);
+    memoryTimer = setInterval(() => {
+        memorySeconds++;
+        const mins = Math.floor(memorySeconds / 60).toString().padStart(2, '0');
+        const secs = (memorySeconds % 60).toString().padStart(2, '0');
+        document.getElementById('memory-timer').textContent = `${mins}:${secs}`;
+    }, 1000);
+}
+
+function flipCard(cardId) {
+    if (!canFlip) return;
+    const card = memoryCards.find(c => c.id === cardId);
+    if (!card || card.matched || flippedCards.find(c => c.id === cardId)) return;
+    if (flippedCards.length >= 2) return;
+    
+    sound.playFlip(); // صدای چرخش کارت
+    document.querySelector(`.memory-card[data-id="${cardId}"]`).classList.add('flipped');
+    flippedCards.push(card);
+    
+    if (flippedCards.length === 2) {
+        memoryMoves++;
+        document.getElementById('memory-moves').textContent = memoryMoves;
+        canFlip = false;
+        setTimeout(checkMemoryMatch, 800);
+    }
+}
+
+function checkMemoryMatch() {
+    const [c1, c2] = flippedCards;
+    
+    if (c1.pairId === c2.pairId) {
+        c1.matched = true;
+        c2.matched = true;
+        matchedPairs++;
+        
+        sound.playMatch(); // صدای جفت شدن
+        
+        document.querySelector(`.memory-card[data-id="${c1.id}"]`).classList.add('matched');
+        document.querySelector(`.memory-card[data-id="${c2.id}"]`).classList.add('matched');
+        
+        document.getElementById('memory-pairs').textContent = matchedPairs;
+        document.getElementById('memory-progress-bar').style.width = (matchedPairs / totalPairs * 100) + '%';
+        
+        createConfetti();
+        
+        if (matchedPairs === totalPairs) {
+            setTimeout(showMemoryResults, 500);
+        }
+    } else {
+        sound.playWrong(); // صدای عدم تطابق
+        setTimeout(() => {
+            document.querySelector(`.memory-card[data-id="${c1.id}"]`).classList.remove('flipped');
+            document.querySelector(`.memory-card[data-id="${c2.id}"]`).classList.remove('flipped');
+        }, 300);
+    }
+    
+    flippedCards = [];
+    canFlip = true;
+}
+
+function exitMemoryGame() {
+    if (confirm('از بازی خارج شوید؟')) showMemoryResults();
+}
+
+function showMemoryResults() {
+    clearAllTimers();
+    hideAllScreens();
+    document.getElementById('memory-result-screen').classList.remove('hidden');
+    
+    sound.playVictory(); // صدای پیروزی
+    
+    const efficiency = totalPairs / memoryMoves;
+    let emoji, title, starCount;
+    
+    if (efficiency >= 0.8) { emoji = '🏆'; title = 'فوق‌العاده!'; starCount = 5; }
+    else if (efficiency >= 0.6) { emoji = '🌟'; title = 'عالی!'; starCount = 4; }
+    else if (efficiency >= 0.4) { emoji = '😊'; title = 'خوب!'; starCount = 3; }
+    else { emoji = '💪'; title = 'ادامه بده!'; starCount = 2; }
+    
+    document.getElementById('memory-final-emoji').textContent = emoji;
+    document.getElementById('memory-final-title').textContent = title;
+    document.getElementById('memory-final-student-name').textContent = studentName + ' عزیز';
+    document.getElementById('memory-final-moves').textContent = memoryMoves;
+    
+    const mins = Math.floor(memorySeconds / 60).toString().padStart(2, '0');
+    const secs = (memorySeconds % 60).toString().padStart(2, '0');
+    document.getElementById('memory-final-time').textContent = `${mins}:${secs}`;
+    
+    document.getElementById('memory-final-stars').textContent = '⭐'.repeat(starCount) + '☆'.repeat(5 - starCount);
+}
+
+function restartMemoryGame() {
+    startMemoryGame();
+}
+
+// شروع اولیه
+document.addEventListener('DOMContentLoaded', () => {
+    const savedName = localStorage.getItem('studentName');
+    const savedClass = localStorage.getItem('studentClass');
+    
+    if (savedName && savedClass) {
+        studentName = savedName;
+        studentClass = savedClass;
+        document.getElementById('student-name').value = savedName;
+        document.getElementById('student-class').value = savedClass;
+        document.getElementById('display-student-name').textContent = savedName;
+        document.getElementById('display-student-class').textContent = savedClass;
+        document.getElementById('student-display').classList.remove('hidden');
+        document.getElementById('student-info-screen').classList.add('hidden');
+        showChapterScreen();
+    }
+});
+</script>
+
+</body>
+</html>
